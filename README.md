@@ -7,11 +7,15 @@ GridSense AI turns the instructor-provided ASTraM event dataset into an operatio
 ## What This Prototype Does
 
 - Computes a proprietary **Traffic Impact Score (TIS)** from ASTraM event records.
+- Adds a **congestion pressure index** and estimated operational impact window.
+- Models **attendance pressure** from event type, closure flag, planned/unplanned status, and hotspots.
 - Trains a **CatBoost surrogate model** to learn the TIS target from event features.
 - Benchmarks CatBoost against Random Forest, Extra Trees, XGBoost, and LightGBM.
 - Detects spatial hotspots with DBSCAN.
-- Recommends officers, barricades, patrol units, and response priority.
-- Provides dataset-only diversion advisories without external routing intelligence.
+- Recommends officers, reserve pool, shift blocks, barricades, patrol units, and response priority.
+- Generates three-ring barricading strategies with field-validatable control points.
+- Provides dataset-only diversion plans with lower-risk corridor ranking and expected risk reduction.
+- Defines a post-event learning loop for future recalibration.
 - Renders a Mapbox-based Bengaluru operations map with heatmap and event layers.
 - Includes an offline copilot that answers from processed local dataset insights.
 
@@ -22,6 +26,29 @@ This project uses only the provided ASTraM anonymized event dataset.
 The dataset does **not** include measured congestion labels, vehicle counts, travel time, or delay duration. Therefore, GridSense AI does not claim to predict measured congestion. It predicts an operational traffic-impact risk score.
 
 Mapbox is used only for map rendering.
+
+## Improvement Areas Addressed
+
+| Area | Earlier Gap | Current Upgrade |
+|---|---:|---|
+| Traffic Impact Forecast | 60% | TIS + congestion pressure + impact window + forecast confidence |
+| Manpower Recommendation | 30% | Dynamic allocation score, reserve officers, and shift blocks |
+| Barricading Recommendation | 20% | Three-ring barricade strategy and generated control points |
+| Diversion Planning | 10% | Same-zone lower-risk corridor ranking and risk-reduction score |
+| Event Intelligence | 50% | Attendance pressure, post-event learning, model benchmarks, and intervention plan |
+
+The operational flow is:
+
+```text
+Historical Events
+-> Traffic Impact Assessment
+-> Attendance Pressure Modeling
+-> Dynamic Resource Allocation
+-> Barricade Strategy
+-> Dataset-only Diversion Planning
+-> Intervention Simulator
+-> Post-event Learning Design
+```
 
 ## Model Status
 

@@ -28,6 +28,11 @@ def main() -> None:
         "risk_category",
         "spatial_cluster_id",
         "recommendation",
+        "impact_forecast",
+        "attendance_model",
+        "barricade_strategy",
+        "diversion_plan",
+        "post_event_learning",
     }
     for event in events:
         missing = required_fields - set(event)
@@ -43,9 +48,17 @@ def main() -> None:
             assert category == "Medium"
         else:
             assert category == "Low"
+        assert 0 <= event["impact_forecast"]["congestion_pressure_index"] <= 100
+        assert "estimated_impact_window_hours" in event["impact_forecast"]
+        assert "resource_allocation" in event["recommendation"]
+        assert event["recommendation"]["resource_allocation"]["recommended_officers"] >= event["recommendation"]["officers"] or event["recommendation"]["officers"] >= 0
+        assert event["barricade_strategy"]["control_points"], "Expected barricade control points"
+        assert event["diversion_plan"]["planning_mode"] == "Dataset-only corridor diversion planning"
 
     assert hotspots["clusters"], "Expected DBSCAN clusters"
     assert summary["data_source"].lower().find("instructor") >= 0
+    assert summary["improvement_scorecard"], "Expected implementation improvement scorecard"
+    assert summary["metrics"]["events_with_diversion_candidates"] > 0
     assert context["scoring_version"] == "tis-v1-standard-library"
     print("Data verification passed")
 

@@ -28,10 +28,15 @@ async function main() {
   await page.goto("http://127.0.0.1:3000", { waitUntil: "networkidle", timeout: 60000 });
   const title = await page.locator("h1").innerText();
   const initialText = await page.locator("body").innerText({ timeout: 10000 });
+  const hasImplementationLift = initialText.includes("Implementation Lift");
 
   await page.getByRole("button", { name: "City Map" }).click();
   await page.waitForTimeout(3000);
   const mapCanvas = await page.locator("canvas").count();
+
+  await page.getByRole("button", { name: "Resources" }).click();
+  await page.waitForTimeout(1000);
+  const resourceText = await page.locator("body").innerText();
 
   await page.getByRole("button", { name: "Simulator" }).click();
   await page.getByRole("button", { name: "Recalculate TIS" }).click();
@@ -57,8 +62,10 @@ async function main() {
         title,
         hasGridSense: initialText.includes("GridSense AI"),
         hasNotice: initialText.includes("operational traffic impact risk"),
+        hasImplementationLift,
         mapCanvas,
         mobileNoPageOverflow,
+        resourcePlannerWorked: resourceText.includes("Dynamic Resource Planner") && resourceText.includes("PLAN QUALITY"),
         simulatorWorked: simulatorText.includes("Scenario TIS") || simulatorText.includes("Baseline TIS"),
         copilotWorked: copilotText.includes("ASTraM") || copilotText.includes("Citywide operational risk"),
         failedResponses,

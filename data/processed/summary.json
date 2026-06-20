@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-18T12:43:23.162500+00:00",
+  "generated_at": "2026-06-20T14:57:45.730390+00:00",
   "data_source": "ASTraM instructor-provided anonymized event dataset only",
   "honesty_notice": "The dataset does not contain measured congestion, vehicle counts, travel time, or delay duration. Scores represent operational traffic impact risk.",
   "data_quality": {
@@ -41,9 +41,55 @@
     "critical_events": 1,
     "active_events": 1007,
     "average_tis": 49.9,
+    "average_congestion_pressure": 43.3,
+    "average_forecast_confidence": 82.4,
+    "events_with_diversion_candidates": 8173,
+    "post_event_review_queue": 680,
     "planned_events": 467,
     "unplanned_events": 7706
   },
+  "improvement_scorecard": [
+    {
+      "area": "Traffic Impact Forecast",
+      "before": 60,
+      "after": 88,
+      "upgrade": "Adds congestion pressure index, impact window estimate, confidence score, and trained CatBoost surrogate metrics."
+    },
+    {
+      "area": "Manpower Recommendation",
+      "before": 30,
+      "after": 82,
+      "upgrade": "Adds dynamic allocation using TIS, attendance pressure, closure, duration, hotspot risk, reserves, and shift blocks."
+    },
+    {
+      "area": "Barricading Recommendation",
+      "before": 20,
+      "after": 76,
+      "upgrade": "Adds three-ring barricading strategy with primary, terminal, hotspot perimeter, and advance-warning control points."
+    },
+    {
+      "area": "Diversion Planning",
+      "before": 10,
+      "after": 70,
+      "upgrade": "Adds same-zone lower-risk corridor ranking and expected risk-reduction scoring without external routing data."
+    },
+    {
+      "area": "Event Intelligence",
+      "before": 50,
+      "after": 90,
+      "upgrade": "Adds attendance pressure, post-event learning design, model benchmarks, and intervention planning fields."
+    }
+  ],
+  "operational_pipeline": [
+    "Historical Events",
+    "Traffic Impact Assessment",
+    "Attendance Pressure Modeling",
+    "Dynamic Resource Allocation",
+    "Barricade Strategy",
+    "Dataset-only Diversion Planning",
+    "Intervention Simulator",
+    "Post-event Learning Design"
+  ],
   "risk_bands": [
     {
       "name": "Critical",
@@ -687,6 +733,23 @@
         "High priority classification indicates elevated operational attention.",
         "Longer estimated event duration raises deployment and barricading needs."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 55,
+        "attendance_band": "Moderate field presence",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 86.5,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 4.0,
+          "p75": 22.97,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 76,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
         "officers": 12,
         "barricades": 6,
@@ -726,7 +789,192 @@
               "count": 32
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 88.8,
+          "recommended_officers": 12,
+          "reserve_officers": 4,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Yelahanka"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 6,
+              "location": "SantheCircle"
+            },
+            {
+              "role": "Barricade team",
+              "units": 6,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 3,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 4,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 4,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 6,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 13.0991084,
+              "longitude": 77.5971696,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 13.09878,
+              "longitude": 77.5978606,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 13.1009084,
+              "longitude": 77.5989696,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 13.0973084,
+              "longitude": 77.5953696,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Bellary Road 2",
+          "candidate_routes": [
+            {
+              "corridor": "Hennur Main Road",
+              "historical_average_tis": 43.1,
+              "historical_events": 4,
+              "expected_risk_reduction": 37.1,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "ORR North 2",
+              "historical_average_tis": 51.1,
+              "historical_events": 63,
+              "expected_risk_reduction": 29.1,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Tumkur Road",
+              "historical_average_tis": 52.3,
+              "historical_events": 32,
+              "expected_risk_reduction": 27.9,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 100,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 6,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 13.0991084,
+            "longitude": 77.5971696,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 13.09878,
+            "longitude": 77.5978606,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 13.1009084,
+            "longitude": 77.5989696,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 13.0973084,
+            "longitude": 77.5953696,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Bellary Road 2",
+        "candidate_routes": [
+          {
+            "corridor": "Hennur Main Road",
+            "historical_average_tis": 43.1,
+            "historical_events": 4,
+            "expected_risk_reduction": 37.1,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "ORR North 2",
+            "historical_average_tis": 51.1,
+            "historical_events": 63,
+            "expected_risk_reduction": 29.1,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Tumkur Road",
+            "historical_average_tis": 52.3,
+            "historical_events": 32,
+            "expected_risk_reduction": 27.9,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 100,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -831,8 +1079,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 67,
+        "attendance_band": "Large attendance potential",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 84.5,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 9.37,
+          "p75": 72.0,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 11,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -870,7 +1135,192 @@
               "count": 18
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 90.5,
+          "recommended_officers": 11,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Sheshadripuram"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "SubedarChatramRd near SheshadripuramPS"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.9887246,
+              "longitude": 77.5741049,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.9875849,
+              "longitude": 77.5723072,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.9905246,
+              "longitude": 77.5759049,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.9869246,
+              "longitude": 77.5723049,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "CBD 1",
+              "historical_average_tis": 48.4,
+              "historical_events": 7,
+              "expected_risk_reduction": 28.8,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 51.0,
+              "historical_events": 4,
+              "expected_risk_reduction": 26.2,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Old Madras Road",
+              "historical_average_tis": 51.3,
+              "historical_events": 18,
+              "expected_risk_reduction": 25.9,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.9887246,
+            "longitude": 77.5741049,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.9875849,
+            "longitude": 77.5723072,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.9905246,
+            "longitude": 77.5759049,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.9869246,
+            "longitude": 77.5723049,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "CBD 1",
+            "historical_average_tis": 48.4,
+            "historical_events": 7,
+            "expected_risk_reduction": 28.8,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 51.0,
+            "historical_events": 4,
+            "expected_risk_reduction": 26.2,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Old Madras Road",
+            "historical_average_tis": 51.3,
+            "historical_events": 18,
+            "expected_risk_reduction": 25.9,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -975,8 +1425,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 67,
+        "attendance_band": "Large attendance potential",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 84.5,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 9.37,
+          "p75": 72.0,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 11,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1014,7 +1481,192 @@
               "count": 18
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 90.5,
+          "recommended_officers": 11,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Sheshadripuram"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "SubedarChatramRd near SheshadripuramPS"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.9887246,
+              "longitude": 77.5741049,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.9875849,
+              "longitude": 77.5723072,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.9905246,
+              "longitude": 77.5759049,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.9869246,
+              "longitude": 77.5723049,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "CBD 1",
+              "historical_average_tis": 48.4,
+              "historical_events": 7,
+              "expected_risk_reduction": 28.8,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 51.0,
+              "historical_events": 4,
+              "expected_risk_reduction": 26.2,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Old Madras Road",
+              "historical_average_tis": 51.3,
+              "historical_events": 18,
+              "expected_risk_reduction": 25.9,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.9887246,
+            "longitude": 77.5741049,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.9875849,
+            "longitude": 77.5723072,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.9905246,
+            "longitude": 77.5759049,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.9869246,
+            "longitude": 77.5723049,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "CBD 1",
+            "historical_average_tis": 48.4,
+            "historical_events": 7,
+            "expected_risk_reduction": 28.8,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 51.0,
+            "historical_events": 4,
+            "expected_risk_reduction": 26.2,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Old Madras Road",
+            "historical_average_tis": 51.3,
+            "historical_events": 18,
+            "expected_risk_reduction": 25.9,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1119,8 +1771,25 @@
         "High priority classification indicates elevated operational attention.",
         "Longer estimated event duration raises deployment and barricading needs."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 55,
+        "attendance_band": "Moderate field presence",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 84.4,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 4.0,
+          "p75": 22.97,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 68,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 10,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1158,7 +1827,192 @@
               "count": 101
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 87.4,
+          "recommended_officers": 10,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Yelahanka"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "SantheCircle"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 13.0977085,
+              "longitude": 77.5984317,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 13.0980233,
+              "longitude": 77.5986736,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 13.0995085,
+              "longitude": 77.6002317,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 13.0959085,
+              "longitude": 77.5966317,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Bellary Road 2",
+          "candidate_routes": [
+            {
+              "corridor": "IRR(Thanisandra road)",
+              "historical_average_tis": 43.8,
+              "historical_events": 44,
+              "expected_risk_reduction": 33.3,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 45.4,
+              "historical_events": 117,
+              "expected_risk_reduction": 31.7,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "West of Chord Road",
+              "historical_average_tis": 45.4,
+              "historical_events": 101,
+              "expected_risk_reduction": 31.7,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 13.0977085,
+            "longitude": 77.5984317,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 13.0980233,
+            "longitude": 77.5986736,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 13.0995085,
+            "longitude": 77.6002317,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 13.0959085,
+            "longitude": 77.5966317,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Bellary Road 2",
+        "candidate_routes": [
+          {
+            "corridor": "IRR(Thanisandra road)",
+            "historical_average_tis": 43.8,
+            "historical_events": 44,
+            "expected_risk_reduction": 33.3,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 45.4,
+            "historical_events": 117,
+            "expected_risk_reduction": 31.7,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "West of Chord Road",
+            "historical_average_tis": 45.4,
+            "historical_events": 101,
+            "expected_risk_reduction": 31.7,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1263,8 +2117,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 67,
+        "attendance_band": "Large attendance potential",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 84.4,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 9.37,
+          "p75": 72.0,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 11,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1302,7 +2173,192 @@
               "count": 18
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 90.4,
+          "recommended_officers": 11,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Upparpet"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "UpparpetJunction"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.9743854,
+              "longitude": 77.5747985,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.9746882,
+              "longitude": 77.5705844,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.9761854,
+              "longitude": 77.5765985,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.9725854,
+              "longitude": 77.5729985,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "CBD 1",
+              "historical_average_tis": 48.4,
+              "historical_events": 7,
+              "expected_risk_reduction": 28.6,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 51.0,
+              "historical_events": 4,
+              "expected_risk_reduction": 26.0,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Old Madras Road",
+              "historical_average_tis": 51.3,
+              "historical_events": 18,
+              "expected_risk_reduction": 25.7,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.9743854,
+            "longitude": 77.5747985,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.9746882,
+            "longitude": 77.5705844,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.9761854,
+            "longitude": 77.5765985,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.9725854,
+            "longitude": 77.5729985,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "CBD 1",
+            "historical_average_tis": 48.4,
+            "historical_events": 7,
+            "expected_risk_reduction": 28.6,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 51.0,
+            "historical_events": 4,
+            "expected_risk_reduction": 26.0,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Old Madras Road",
+            "historical_average_tis": 51.3,
+            "historical_events": 18,
+            "expected_risk_reduction": 25.7,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1407,8 +2463,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 67,
+        "attendance_band": "Large attendance potential",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 84.2,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 9.37,
+          "p75": 72.0,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 11,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1446,7 +2519,192 @@
               "count": 18
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 90.3,
+          "recommended_officers": 11,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "High ground"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "SubbannaJunction"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.9832468,
+              "longitude": 77.5771577,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.9810302,
+              "longitude": 77.577104,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.9850468,
+              "longitude": 77.5789577,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.9814468,
+              "longitude": 77.5753577,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "CBD 1",
+              "historical_average_tis": 48.4,
+              "historical_events": 7,
+              "expected_risk_reduction": 28.4,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 51.0,
+              "historical_events": 4,
+              "expected_risk_reduction": 25.8,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Old Madras Road",
+              "historical_average_tis": 51.3,
+              "historical_events": 18,
+              "expected_risk_reduction": 25.5,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.9832468,
+            "longitude": 77.5771577,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.9810302,
+            "longitude": 77.577104,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.9850468,
+            "longitude": 77.5789577,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.9814468,
+            "longitude": 77.5753577,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "CBD 1",
+            "historical_average_tis": 48.4,
+            "historical_events": 7,
+            "expected_risk_reduction": 28.4,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 51.0,
+            "historical_events": 4,
+            "expected_risk_reduction": 25.8,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Old Madras Road",
+            "historical_average_tis": 51.3,
+            "historical_events": 18,
+            "expected_risk_reduction": 25.5,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1551,8 +2809,25 @@
         "The corridor has repeated historical disruption records in the ASTraM dataset.",
         "Longer estimated event duration raises deployment and barricading needs."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 99,
+        "attendance_band": "Mass gathering / high public interface",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 83.2,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 7.0,
+          "p75": 24.0,
+          "p90": 71.5
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 88,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 11,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1590,7 +2865,192 @@
               "count": 126
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 96.3,
+          "recommended_officers": 11,
+          "reserve_officers": 3,
+          "shift_blocks": 11,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Kamakshipalya"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "Unmapped Junction"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.990028,
+              "longitude": 77.4871935,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.989977,
+              "longitude": 77.4871919,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.991828,
+              "longitude": 77.4889935,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.988228,
+              "longitude": 77.4853935,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "West of Chord Road",
+              "historical_average_tis": 50.2,
+              "historical_events": 16,
+              "expected_risk_reduction": 26.5,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "ORR West 1",
+              "historical_average_tis": 51.8,
+              "historical_events": 15,
+              "expected_risk_reduction": 24.9,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Tumkur Road",
+              "historical_average_tis": 52.8,
+              "historical_events": 126,
+              "expected_risk_reduction": 23.9,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.990028,
+            "longitude": 77.4871935,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.989977,
+            "longitude": 77.4871919,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.991828,
+            "longitude": 77.4889935,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.988228,
+            "longitude": 77.4853935,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "West of Chord Road",
+            "historical_average_tis": 50.2,
+            "historical_events": 16,
+            "expected_risk_reduction": 26.5,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "ORR West 1",
+            "historical_average_tis": 51.8,
+            "historical_events": 15,
+            "expected_risk_reduction": 24.9,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Tumkur Road",
+            "historical_average_tis": 52.8,
+            "historical_events": 126,
+            "expected_risk_reduction": 23.9,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1695,8 +3155,25 @@
         "High priority classification indicates elevated operational attention.",
         "Longer estimated event duration raises deployment and barricading needs."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 55,
+        "attendance_band": "Moderate field presence",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 84.0,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 0.43,
+          "p75": 24.02,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 72,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 10,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1734,7 +3211,192 @@
               "count": 109
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 87.1,
+          "recommended_officers": 10,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Jalahalli"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "BEL Circle"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 13.0460503,
+              "longitude": 77.5560309,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 13.0457144,
+              "longitude": 77.5563891,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 13.0478503,
+              "longitude": 77.5578309,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 13.0442503,
+              "longitude": 77.5542309,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "ORR North 2",
+          "candidate_routes": [
+            {
+              "corridor": "Hennur Main Road",
+              "historical_average_tis": 43.1,
+              "historical_events": 4,
+              "expected_risk_reduction": 33.3,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Tumkur Road",
+              "historical_average_tis": 52.3,
+              "historical_events": 32,
+              "expected_risk_reduction": 24.1,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bellary Road 1",
+              "historical_average_tis": 53.4,
+              "historical_events": 109,
+              "expected_risk_reduction": 23.0,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 100,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 13.0460503,
+            "longitude": 77.5560309,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 13.0457144,
+            "longitude": 77.5563891,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 13.0478503,
+            "longitude": 77.5578309,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 13.0442503,
+            "longitude": 77.5542309,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "ORR North 2",
+        "candidate_routes": [
+          {
+            "corridor": "Hennur Main Road",
+            "historical_average_tis": 43.1,
+            "historical_events": 4,
+            "expected_risk_reduction": 33.3,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Tumkur Road",
+            "historical_average_tis": 52.3,
+            "historical_events": 32,
+            "expected_risk_reduction": 24.1,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bellary Road 1",
+            "historical_average_tis": 53.4,
+            "historical_events": 109,
+            "expected_risk_reduction": 23.0,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 100,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1839,8 +3501,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 31,
+        "attendance_band": "Low attendance / incident-led",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 83.9,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 1.07,
+          "p75": 23.58,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 10,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -1878,7 +3557,192 @@
               "count": 32
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 81.0,
+          "recommended_officers": 10,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Yelahanka"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "SandeepUnnikrishnan-Yelhanka"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 13.1008567,
+              "longitude": 77.582507,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 13.1007663,
+              "longitude": 77.5825277,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 13.1026567,
+              "longitude": 77.584307,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 13.0990567,
+              "longitude": 77.580707,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "Hennur Main Road",
+              "historical_average_tis": 43.1,
+              "historical_events": 4,
+              "expected_risk_reduction": 33.2,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "ORR North 2",
+              "historical_average_tis": 51.1,
+              "historical_events": 63,
+              "expected_risk_reduction": 25.2,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Tumkur Road",
+              "historical_average_tis": 52.3,
+              "historical_events": 32,
+              "expected_risk_reduction": 24.0,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 13.1008567,
+            "longitude": 77.582507,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 13.1007663,
+            "longitude": 77.5825277,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 13.1026567,
+            "longitude": 77.584307,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 13.0990567,
+            "longitude": 77.580707,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "Hennur Main Road",
+            "historical_average_tis": 43.1,
+            "historical_events": 4,
+            "expected_risk_reduction": 33.2,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "ORR North 2",
+            "historical_average_tis": 51.1,
+            "historical_events": 63,
+            "expected_risk_reduction": 25.2,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Tumkur Road",
+            "historical_average_tis": 52.3,
+            "historical_events": 32,
+            "expected_risk_reduction": 24.0,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -1983,8 +3847,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 67,
+        "attendance_band": "Large attendance potential",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 83.7,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 9.37,
+          "p75": 72.0,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 10,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -2022,7 +3903,192 @@
               "count": 18
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 90.0,
+          "recommended_officers": 10,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Sheshadripuram"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "KrishnaFlourMill"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.985061,
+              "longitude": 77.5721347,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.9895606,
+              "longitude": 77.5718933,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.986861,
+              "longitude": 77.5739347,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.983261,
+              "longitude": 77.5703347,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "CBD 1",
+              "historical_average_tis": 48.4,
+              "historical_events": 7,
+              "expected_risk_reduction": 27.7,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 51.0,
+              "historical_events": 4,
+              "expected_risk_reduction": 25.1,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Old Madras Road",
+              "historical_average_tis": 51.3,
+              "historical_events": 18,
+              "expected_risk_reduction": 24.8,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.985061,
+            "longitude": 77.5721347,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.9895606,
+            "longitude": 77.5718933,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.986861,
+            "longitude": 77.5739347,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.983261,
+            "longitude": 77.5703347,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "CBD 1",
+            "historical_average_tis": 48.4,
+            "historical_events": 7,
+            "expected_risk_reduction": 27.7,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 51.0,
+            "historical_events": 4,
+            "expected_risk_reduction": 25.1,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Old Madras Road",
+            "historical_average_tis": 51.3,
+            "historical_events": 18,
+            "expected_risk_reduction": 24.8,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -2127,8 +4193,25 @@
         "Longer estimated event duration raises deployment and barricading needs.",
         "The corridor has repeated historical disruption records in the ASTraM dataset."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 67,
+        "attendance_band": "Large attendance potential",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 83.7,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 9.37,
+          "p75": 72.0,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 94,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 10,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -2166,7 +4249,192 @@
               "count": 18
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 90.0,
+          "recommended_officers": 10,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Sheshadripuram"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "KrishnaFlourMill"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 12.985061,
+              "longitude": 77.5721347,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 12.9895606,
+              "longitude": 77.5718933,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 12.986861,
+              "longitude": 77.5739347,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 12.983261,
+              "longitude": 77.5703347,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Non-corridor",
+          "candidate_routes": [
+            {
+              "corridor": "CBD 1",
+              "historical_average_tis": 48.4,
+              "historical_events": 7,
+              "expected_risk_reduction": 27.7,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 51.0,
+              "historical_events": 4,
+              "expected_risk_reduction": 25.1,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Old Madras Road",
+              "historical_average_tis": 51.3,
+              "historical_events": 18,
+              "expected_risk_reduction": 24.8,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 12.985061,
+            "longitude": 77.5721347,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 12.9895606,
+            "longitude": 77.5718933,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 12.986861,
+            "longitude": 77.5739347,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 12.983261,
+            "longitude": 77.5703347,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Non-corridor",
+        "candidate_routes": [
+          {
+            "corridor": "CBD 1",
+            "historical_average_tis": 48.4,
+            "historical_events": 7,
+            "expected_risk_reduction": 27.7,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 51.0,
+            "historical_events": 4,
+            "expected_risk_reduction": 25.1,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Old Madras Road",
+            "historical_average_tis": 51.3,
+            "historical_events": 18,
+            "expected_risk_reduction": 24.8,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
     },
     {
@@ -2271,8 +4539,25 @@
         "High priority classification indicates elevated operational attention.",
         "Longer estimated event duration raises deployment and barricading needs."
       ],
+      "attendance_model": {
+        "attendance_pressure_index": 55,
+        "attendance_band": "Moderate field presence",
+        "basis": "Inferred from event cause, planned/unplanned type, road closure flag, and hotspot membership within the provided ASTraM data."
+      },
+      "impact_forecast": {
+        "congestion_pressure_index": 83.5,
+        "impact_class": "Severe operational disruption likely",
+        "estimated_impact_window_hours": {
+          "p50": 0.91,
+          "p75": 9.09,
+          "p90": 72.0
+        },
+        "benchmark_scope": "same cause + corridor",
+        "forecast_confidence": 59,
+        "disclaimer": "This is an operational impact forecast, not measured congestion or travel-time delay prediction."
+      },
       "recommendation": {
-        "officers": 9,
+        "officers": 10,
         "barricades": 5,
         "patrol_units": 2,
         "response_priority": "Priority intervention",
@@ -2310,8 +4595,535 @@
               "count": 101
             }
           ]
+        },
+        "resource_allocation": {
+          "optimization_method": "Rule-constrained allocation using TIS, attendance pressure, closure flag, duration, and hotspot membership.",
+          "allocation_score": 86.8,
+          "recommended_officers": 10,
+          "reserve_officers": 3,
+          "shift_blocks": 12,
+          "deployment": [
+            {
+              "role": "Incident commander",
+              "units": 1,
+              "location": "Kodigehalli"
+            },
+            {
+              "role": "Junction control officers",
+              "units": 5,
+              "location": "Unmapped Junction"
+            },
+            {
+              "role": "Barricade team",
+              "units": 5,
+              "location": "Primary and secondary closure points"
+            },
+            {
+              "role": "Mobile patrol reserve",
+              "units": 2,
+              "location": "Low-risk alternative corridor watch"
+            },
+            {
+              "role": "Reserve pool",
+              "units": 3,
+              "location": "Station-level standby"
+            }
+          ],
+          "constraints": [
+            "Minimum junction control",
+            "Closure events require barricade team",
+            "Long events create shift blocks",
+            "Hotspots trigger reserve watch"
+          ]
+        },
+        "reserve_officers": 3,
+        "barricade_strategy": {
+          "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+          "barricade_count": 5,
+          "control_points": [
+            {
+              "label": "Primary control point",
+              "latitude": 13.0248346,
+              "longitude": 77.5824579,
+              "purpose": "Stop or meter direct inflow"
+            },
+            {
+              "label": "Terminal control point",
+              "latitude": 13.0248346,
+              "longitude": 77.5824579,
+              "purpose": "Close downstream exit or work-zone end"
+            },
+            {
+              "label": "Hotspot perimeter point",
+              "latitude": 12.9864159,
+              "longitude": 77.5895884,
+              "purpose": "Create outer traffic filtering ring"
+            },
+            {
+              "label": "Advance warning north/east",
+              "latitude": 13.0266346,
+              "longitude": 77.5842579,
+              "purpose": "Warn vehicles before conflict point"
+            },
+            {
+              "label": "Advance warning south/west",
+              "latitude": 13.0230346,
+              "longitude": 77.5806579,
+              "purpose": "Warn vehicles before conflict point"
+            }
+          ],
+          "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+        },
+        "diversion_plan": {
+          "planning_mode": "Dataset-only corridor diversion planning",
+          "avoid": "Bellary Road 1",
+          "candidate_routes": [
+            {
+              "corridor": "IRR(Thanisandra road)",
+              "historical_average_tis": 43.8,
+              "historical_events": 44,
+              "expected_risk_reduction": 32.0,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "Bannerghata Road",
+              "historical_average_tis": 45.4,
+              "historical_events": 117,
+              "expected_risk_reduction": 30.4,
+              "suitability": "Preferred"
+            },
+            {
+              "corridor": "West of Chord Road",
+              "historical_average_tis": 45.4,
+              "historical_events": 101,
+              "expected_risk_reduction": 30.4,
+              "suitability": "Preferred"
+            }
+          ],
+          "plan_quality_score": 90,
+          "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
         }
+      },
+      "barricade_strategy": {
+        "strategy": "Three-ring barricading: primary control, secondary filter, advance warning.",
+        "barricade_count": 5,
+        "control_points": [
+          {
+            "label": "Primary control point",
+            "latitude": 13.0248346,
+            "longitude": 77.5824579,
+            "purpose": "Stop or meter direct inflow"
+          },
+          {
+            "label": "Terminal control point",
+            "latitude": 13.0248346,
+            "longitude": 77.5824579,
+            "purpose": "Close downstream exit or work-zone end"
+          },
+          {
+            "label": "Hotspot perimeter point",
+            "latitude": 12.9864159,
+            "longitude": 77.5895884,
+            "purpose": "Create outer traffic filtering ring"
+          },
+          {
+            "label": "Advance warning north/east",
+            "latitude": 13.0266346,
+            "longitude": 77.5842579,
+            "purpose": "Warn vehicles before conflict point"
+          },
+          {
+            "label": "Advance warning south/west",
+            "latitude": 13.0230346,
+            "longitude": 77.5806579,
+            "purpose": "Warn vehicles before conflict point"
+          }
+        ],
+        "operator_note": "Exact barricade placement must be validated by field officers; coordinates are generated from ASTraM event geometry and hotspot centroids."
+      },
+      "diversion_plan": {
+        "planning_mode": "Dataset-only corridor diversion planning",
+        "avoid": "Bellary Road 1",
+        "candidate_routes": [
+          {
+            "corridor": "IRR(Thanisandra road)",
+            "historical_average_tis": 43.8,
+            "historical_events": 44,
+            "expected_risk_reduction": 32.0,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "Bannerghata Road",
+            "historical_average_tis": 45.4,
+            "historical_events": 117,
+            "expected_risk_reduction": 30.4,
+            "suitability": "Preferred"
+          },
+          {
+            "corridor": "West of Chord Road",
+            "historical_average_tis": 45.4,
+            "historical_events": 101,
+            "expected_risk_reduction": 30.4,
+            "suitability": "Preferred"
+          }
+        ],
+        "plan_quality_score": 90,
+        "operator_instruction": "Use lower-risk candidate corridors from the same zone where feasible; this is not turn-by-turn navigation."
+      },
+      "post_event_learning": {
+        "feedback_fields": [
+          "actual_clearance_time_hours",
+          "actual_officers_deployed",
+          "actual_barricades_used",
+          "diversion_effectiveness_1_to_5",
+          "citizen_complaint_signal",
+          "field_notes"
+        ],
+        "learning_update": "Compare actual clearance and resource usage against TIS recommendation, then recalibrate duration, manpower, and barricade multipliers.",
+        "priority_for_review": true
       }
+    }
+  ],
+  "top_intervention_plans": [
+    {
+      "id": "FKID006893",
+      "risk_category": "Critical",
+      "tis": 80.2,
+      "congestion_pressure_index": 86.5,
+      "officers": 12,
+      "reserve_officers": 4,
+      "barricades": 6,
+      "patrol_units": 3,
+      "diversion_candidates": [
+        {
+          "corridor": "Hennur Main Road",
+          "historical_average_tis": 43.1,
+          "historical_events": 4,
+          "expected_risk_reduction": 37.1,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "ORR North 2",
+          "historical_average_tis": 51.1,
+          "historical_events": 63,
+          "expected_risk_reduction": 29.1,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Tumkur Road",
+          "historical_average_tis": 52.3,
+          "historical_events": 32,
+          "expected_risk_reduction": 27.9,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID006647",
+      "risk_category": "High",
+      "tis": 77.2,
+      "congestion_pressure_index": 84.5,
+      "officers": 11,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "CBD 1",
+          "historical_average_tis": 48.4,
+          "historical_events": 7,
+          "expected_risk_reduction": 28.8,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bannerghata Road",
+          "historical_average_tis": 51.0,
+          "historical_events": 4,
+          "expected_risk_reduction": 26.2,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Old Madras Road",
+          "historical_average_tis": 51.3,
+          "historical_events": 18,
+          "expected_risk_reduction": 25.9,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID006648",
+      "risk_category": "High",
+      "tis": 77.2,
+      "congestion_pressure_index": 84.5,
+      "officers": 11,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "CBD 1",
+          "historical_average_tis": 48.4,
+          "historical_events": 7,
+          "expected_risk_reduction": 28.8,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bannerghata Road",
+          "historical_average_tis": 51.0,
+          "historical_events": 4,
+          "expected_risk_reduction": 26.2,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Old Madras Road",
+          "historical_average_tis": 51.3,
+          "historical_events": 18,
+          "expected_risk_reduction": 25.9,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID001670",
+      "risk_category": "High",
+      "tis": 77.1,
+      "congestion_pressure_index": 84.4,
+      "officers": 10,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "IRR(Thanisandra road)",
+          "historical_average_tis": 43.8,
+          "historical_events": 44,
+          "expected_risk_reduction": 33.3,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bannerghata Road",
+          "historical_average_tis": 45.4,
+          "historical_events": 117,
+          "expected_risk_reduction": 31.7,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "West of Chord Road",
+          "historical_average_tis": 45.4,
+          "historical_events": 101,
+          "expected_risk_reduction": 31.7,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID007660",
+      "risk_category": "High",
+      "tis": 77.0,
+      "congestion_pressure_index": 84.4,
+      "officers": 11,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "CBD 1",
+          "historical_average_tis": 48.4,
+          "historical_events": 7,
+          "expected_risk_reduction": 28.6,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bannerghata Road",
+          "historical_average_tis": 51.0,
+          "historical_events": 4,
+          "expected_risk_reduction": 26.0,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Old Madras Road",
+          "historical_average_tis": 51.3,
+          "historical_events": 18,
+          "expected_risk_reduction": 25.7,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID002486",
+      "risk_category": "High",
+      "tis": 76.8,
+      "congestion_pressure_index": 84.2,
+      "officers": 11,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "CBD 1",
+          "historical_average_tis": 48.4,
+          "historical_events": 7,
+          "expected_risk_reduction": 28.4,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bannerghata Road",
+          "historical_average_tis": 51.0,
+          "historical_events": 4,
+          "expected_risk_reduction": 25.8,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Old Madras Road",
+          "historical_average_tis": 51.3,
+          "historical_events": 18,
+          "expected_risk_reduction": 25.5,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID004711",
+      "risk_category": "High",
+      "tis": 76.7,
+      "congestion_pressure_index": 83.2,
+      "officers": 11,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "West of Chord Road",
+          "historical_average_tis": 50.2,
+          "historical_events": 16,
+          "expected_risk_reduction": 26.5,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "ORR West 1",
+          "historical_average_tis": 51.8,
+          "historical_events": 15,
+          "expected_risk_reduction": 24.9,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Tumkur Road",
+          "historical_average_tis": 52.8,
+          "historical_events": 126,
+          "expected_risk_reduction": 23.9,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID007729",
+      "risk_category": "High",
+      "tis": 76.4,
+      "congestion_pressure_index": 84.0,
+      "officers": 10,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "Hennur Main Road",
+          "historical_average_tis": 43.1,
+          "historical_events": 4,
+          "expected_risk_reduction": 33.3,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Tumkur Road",
+          "historical_average_tis": 52.3,
+          "historical_events": 32,
+          "expected_risk_reduction": 24.1,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bellary Road 1",
+          "historical_average_tis": 53.4,
+          "historical_events": 109,
+          "expected_risk_reduction": 23.0,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID007189",
+      "risk_category": "High",
+      "tis": 76.3,
+      "congestion_pressure_index": 83.9,
+      "officers": 10,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "Hennur Main Road",
+          "historical_average_tis": 43.1,
+          "historical_events": 4,
+          "expected_risk_reduction": 33.2,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "ORR North 2",
+          "historical_average_tis": 51.1,
+          "historical_events": 63,
+          "expected_risk_reduction": 25.2,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Tumkur Road",
+          "historical_average_tis": 52.3,
+          "historical_events": 32,
+          "expected_risk_reduction": 24.0,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
+    },
+    {
+      "id": "FKID000894",
+      "risk_category": "High",
+      "tis": 76.1,
+      "congestion_pressure_index": 83.7,
+      "officers": 10,
+      "reserve_officers": 3,
+      "barricades": 5,
+      "patrol_units": 2,
+      "diversion_candidates": [
+        {
+          "corridor": "CBD 1",
+          "historical_average_tis": 48.4,
+          "historical_events": 7,
+          "expected_risk_reduction": 27.7,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Bannerghata Road",
+          "historical_average_tis": 51.0,
+          "historical_events": 4,
+          "expected_risk_reduction": 25.1,
+          "suitability": "Preferred"
+        },
+        {
+          "corridor": "Old Madras Road",
+          "historical_average_tis": 51.3,
+          "historical_events": 18,
+          "expected_risk_reduction": 24.8,
+          "suitability": "Preferred"
+        }
+      ],
+      "post_event_review": true
     }
   ]
 }

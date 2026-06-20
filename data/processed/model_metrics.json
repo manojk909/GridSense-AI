@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-06-19T08:17:40.111691+00:00",
+  "trained_at": "2026-06-20T15:00:10.386013+00:00",
   "data_source": "Only data/processed/events.json generated from the instructor-provided ASTraM CSV was used.",
   "target": "traffic_impact_score",
   "target_type": "surrogate operational risk score, not measured congestion",

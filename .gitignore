@@ -7,3 +7,4 @@ __pycache__/
 .env.local
 .env*.local
 public/smoke-*.png
+public/*-debug.png

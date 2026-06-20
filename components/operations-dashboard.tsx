@@ -393,12 +393,14 @@ export function OperationsDashboard() {
           </nav>
         </header>
 
-        <section className="mb-5 grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-5">
+        <section className="mb-5 grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-7">
           <MetricCard label="Total Events" value={compactNumber(metrics.total_events)} tone="text-ops-cyan" icon={Activity} />
           <MetricCard label="Road Closures" value={compactNumber(metrics.road_closures)} tone="text-ops-amber" icon={Route} />
           <MetricCard label="High Risk" value={compactNumber(metrics.high_risk_events)} tone="text-orange-300" icon={AlertTriangle} />
           <MetricCard label="Active Events" value={compactNumber(metrics.active_events)} tone="text-ops-green" icon={Clock3} />
           <MetricCard label="Average TIS" value={metrics.average_tis} tone="text-ops-cyan" icon={Gauge} />
+          <MetricCard label="Congestion Pressure" value={metrics.average_congestion_pressure} tone="text-ops-amber" icon={BarChart3} />
+          <MetricCard label="Forecast Confidence" value={`${metrics.average_forecast_confidence}%`} tone="text-ops-green" icon={ShieldCheck} />
         </section>
 
         {activeView === "executive" ? (
@@ -432,6 +434,32 @@ export function OperationsDashboard() {
                     <Line type="monotone" dataKey="average_tis" stroke="#f6b73c" strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>
+              </div>
+            </Panel>
+            <Panel title="Implementation Lift" kicker="Friend review gaps closed">
+              <div className="grid gap-3">
+                {summary.improvement_scorecard.map((item) => (
+                  <div key={item.area} className="rounded border border-ops-line bg-slate-950 p-3">
+                    <div className="mb-2 flex items-center justify-between gap-3">
+                      <span className="font-semibold text-ops-text">{item.area}</span>
+                      <span className="text-sm text-ops-cyan">{item.before}% {"->"} {item.after}%</span>
+                    </div>
+                    <div className="h-2 rounded bg-slate-800">
+                      <div className="h-2 rounded bg-ops-green" style={{ width: `${item.after}%` }} />
+                    </div>
+                    <p className="mt-2 text-xs leading-5 text-ops-muted">{item.upgrade}</p>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+            <Panel title="Operations Intelligence Pipeline" kicker="End-to-end intervention design">
+              <div className="grid gap-2">
+                {summary.operational_pipeline.map((step, index) => (
+                  <div key={step} className="flex items-center gap-3 rounded border border-ops-line bg-slate-950 px-3 py-2 text-sm">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ops-cyan/15 text-xs font-semibold text-ops-cyan">{index + 1}</span>
+                    <span className="text-ops-text">{step}</span>
+                  </div>
+                ))}
               </div>
             </Panel>
             <Panel title="Top Risk Events" kicker="Immediate attention" action={<ShieldCheck className="text-ops-green" size={18} />}>
@@ -572,7 +600,7 @@ export function OperationsDashboard() {
 
         {activeView === "resources" ? (
           <div className="grid min-w-0 gap-5 xl:grid-cols-[1fr_1fr]">
-            <Panel title="Resource Planner" kicker="Deployment recommendations">
+            <Panel title="Dynamic Resource Planner" kicker="Optimized deployment recommendations">
               <div className="grid gap-3">
                 {resourceEvents.map((event) => (
                   <div key={event.id} className="rounded border border-ops-line bg-slate-950 p-4">
@@ -588,37 +616,62 @@ export function OperationsDashboard() {
                       <div className="rounded border border-ops-line p-3"><div className="text-2xl font-semibold text-ops-text">{event.recommendation.barricades}</div><div className="text-ops-muted">Barricades</div></div>
                       <div className="rounded border border-ops-line p-3"><div className="text-2xl font-semibold text-ops-text">{event.recommendation.patrol_units}</div><div className="text-ops-muted">Patrols</div></div>
                     </div>
+                    <div className="mt-3 grid gap-2 text-xs text-ops-muted sm:grid-cols-3">
+                      <div className="rounded border border-ops-line p-2">Allocation score <span className="text-ops-cyan">{event.recommendation.resource_allocation?.allocation_score}</span></div>
+                      <div className="rounded border border-ops-line p-2">Reserve <span className="text-ops-cyan">{event.recommendation.reserve_officers || 0}</span></div>
+                      <div className="rounded border border-ops-line p-2">Shifts <span className="text-ops-cyan">{event.recommendation.resource_allocation?.shift_blocks}</span></div>
+                    </div>
                     <div className="mt-3 text-sm text-ops-cyan">{event.recommendation.response_priority}</div>
                   </div>
                 ))}
               </div>
             </Panel>
-            <Panel title="Barricading And Diversion Advisories" kicker="Dataset-only routing policy">
+            <Panel title="Barricading, Diversion And Impact Plan" kicker="Dataset-only routing policy">
               {displayEvent ? (
                 <div className="space-y-4">
+                  <div className="grid gap-2 rounded border border-ops-line bg-slate-950 p-4 sm:grid-cols-3">
+                    <div>
+                      <div className="text-xs uppercase tracking-[0.14em] text-ops-muted">Pressure</div>
+                      <div className="mt-1 text-2xl font-semibold text-ops-text">{displayEvent.impact_forecast.congestion_pressure_index}</div>
+                    </div>
+                    <div>
+                      <div className="text-xs uppercase tracking-[0.14em] text-ops-muted">Confidence</div>
+                      <div className="mt-1 text-2xl font-semibold text-ops-text">{displayEvent.impact_forecast.forecast_confidence}%</div>
+                    </div>
+                    <div>
+                      <div className="text-xs uppercase tracking-[0.14em] text-ops-muted">Window P75</div>
+                      <div className="mt-1 text-2xl font-semibold text-ops-text">{displayEvent.impact_forecast.estimated_impact_window_hours.p75}h</div>
+                    </div>
+                    <p className="text-sm leading-5 text-ops-muted sm:col-span-3">{displayEvent.impact_forecast.impact_class}. {displayEvent.impact_forecast.disclaimer}</p>
+                  </div>
                   <div className="rounded border border-ops-line bg-slate-950 p-4">
                     <div className="flex items-center gap-2 text-ops-cyan"><MapPin size={17} /> {displayEvent.id}</div>
                     <div className="mt-2 text-sm leading-6 text-ops-muted">{displayEvent.address}</div>
                     <div className="mt-3 grid gap-2">
-                      {displayEvent.recommendation.barricade_points.map((point) => (
+                      {displayEvent.barricade_strategy.control_points.map((point) => (
                         <div key={point.label} className="flex items-center justify-between rounded border border-ops-line px-3 py-2 text-sm">
-                          <span>{point.label}</span>
+                          <span>{point.label}<span className="block text-xs text-ops-muted">{point.purpose}</span></span>
                           <span className="text-ops-muted">{point.latitude.toFixed(4)}, {point.longitude.toFixed(4)}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                   <div className="rounded border border-ops-line bg-slate-950 p-4">
-                    <div className="flex items-center gap-2 text-ops-amber"><Route size={17} /> Avoid {displayEvent.recommendation.diversion_advisory.avoid_corridor}</div>
-                    <p className="mt-2 text-sm leading-6 text-ops-muted">{displayEvent.recommendation.diversion_advisory.message}</p>
+                    <div className="flex items-center gap-2 text-ops-amber"><Route size={17} /> Avoid {displayEvent.diversion_plan.avoid}</div>
+                    <p className="mt-2 text-sm leading-6 text-ops-muted">{displayEvent.diversion_plan.operator_instruction}</p>
+                    <div className="mt-2 text-xs uppercase tracking-[0.14em] text-ops-muted">Plan quality {displayEvent.diversion_plan.plan_quality_score}/100</div>
                     <div className="mt-3 grid gap-2">
-                      {displayEvent.recommendation.diversion_advisory.candidate_corridors.map((corridor) => (
+                      {displayEvent.diversion_plan.candidate_routes.map((corridor) => (
                         <div key={corridor.corridor} className="flex items-center justify-between rounded border border-ops-line px-3 py-2 text-sm">
-                          <span>{corridor.corridor}</span>
-                          <span className="text-ops-cyan">Avg TIS {corridor.average_tis}</span>
+                          <span>{corridor.corridor}<span className="block text-xs text-ops-muted">{corridor.suitability}</span></span>
+                          <span className="text-ops-cyan">-{corridor.expected_risk_reduction} risk</span>
                         </div>
                       ))}
                     </div>
+                  </div>
+                  <div className="rounded border border-ops-line bg-slate-950 p-4">
+                    <div className="text-sm font-semibold text-ops-text">Post-event learning queue: {displayEvent.post_event_learning.priority_for_review ? "Required" : "Optional"}</div>
+                    <p className="mt-2 text-sm leading-6 text-ops-muted">{displayEvent.post_event_learning.learning_update}</p>
                   </div>
                 </div>
               ) : null}

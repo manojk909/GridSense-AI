@@ -9,15 +9,26 @@ export type ScoreComponent = {
 
 export type ResourceRecommendation = {
   officers: number;
+  reserve_officers?: number;
   barricades: number;
   patrol_units: number;
   response_priority: string;
   risk_category: RiskCategory;
+  resource_allocation?: {
+    optimization_method: string;
+    allocation_score: number;
+    recommended_officers: number;
+    reserve_officers: number;
+    shift_blocks: number;
+    deployment: Array<{ role: string; units: number; location: string }>;
+    constraints: string[];
+  };
   barricade_points: Array<{
     label: string;
     latitude: number;
     longitude: number;
   }>;
+  barricade_strategy?: BarricadeStrategy;
   diversion_advisory: {
     type: string;
     message: string;
@@ -28,6 +39,58 @@ export type ResourceRecommendation = {
       count: number;
     }>;
   };
+  diversion_plan?: DiversionPlan;
+};
+
+export type ImpactForecast = {
+  congestion_pressure_index: number;
+  impact_class: string;
+  estimated_impact_window_hours: {
+    p50: number;
+    p75: number;
+    p90: number;
+  };
+  benchmark_scope: string;
+  forecast_confidence: number;
+  disclaimer: string;
+};
+
+export type AttendanceModel = {
+  attendance_pressure_index: number;
+  attendance_band: string;
+  basis: string;
+};
+
+export type BarricadeStrategy = {
+  strategy: string;
+  barricade_count: number;
+  control_points: Array<{
+    label: string;
+    latitude: number;
+    longitude: number;
+    purpose: string;
+  }>;
+  operator_note: string;
+};
+
+export type DiversionPlan = {
+  planning_mode: string;
+  avoid: string;
+  candidate_routes: Array<{
+    corridor: string;
+    historical_average_tis: number;
+    historical_events: number;
+    expected_risk_reduction: number;
+    suitability: string;
+  }>;
+  plan_quality_score: number;
+  operator_instruction: string;
+};
+
+export type PostEventLearning = {
+  feedback_fields: string[];
+  learning_update: string;
+  priority_for_review: boolean;
 };
 
 export type EventRecord = {
@@ -68,6 +131,11 @@ export type RiskEvent = EventRecord & {
   risk_category: RiskCategory;
   score_components: ScoreComponent[];
   explanation: string[];
+  impact_forecast: ImpactForecast;
+  attendance_model: AttendanceModel;
+  barricade_strategy: BarricadeStrategy;
+  diversion_plan: DiversionPlan;
+  post_event_learning: PostEventLearning;
   recommendation: ResourceRecommendation;
 };
 
@@ -90,6 +158,10 @@ export type SummaryMetric = {
   critical_events: number;
   active_events: number;
   average_tis: number;
+  average_congestion_pressure: number;
+  average_forecast_confidence: number;
+  events_with_diversion_candidates: number;
+  post_event_review_queue: number;
   planned_events: number;
   unplanned_events: number;
 };
@@ -115,6 +187,8 @@ export type SummaryPayload = {
   hourly_risk: Array<{ hour: number; events: number; average_tis: number }>;
   day_risk: Array<{ day: string; events: number; average_tis: number }>;
   score_weights: Array<{ name: string; weight: number }>;
+  improvement_scorecard: Array<{ area: string; before: number; after: number; upgrade: string }>;
+  operational_pipeline: string[];
   feature_importance: Array<{ feature: string; average_contribution: number; weight: number }>;
   model_comparison: Array<{
     model: string;
@@ -125,6 +199,18 @@ export type SummaryPayload = {
     rmse?: number | null;
   }>;
   top_risk_events: RiskEvent[];
+  top_intervention_plans: Array<{
+    id: string;
+    risk_category: RiskCategory;
+    tis: number;
+    congestion_pressure_index: number;
+    officers: number;
+    reserve_officers: number;
+    barricades: number;
+    patrol_units: number;
+    diversion_candidates: DiversionPlan["candidate_routes"];
+    post_event_review: boolean;
+  }>;
 };
 
 export type HotspotsPayload = {
