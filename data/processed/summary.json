@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-20T14:57:45.730390+00:00",
+  "generated_at": "2026-06-20T19:13:18.152591+00:00",
   "data_source": "ASTraM instructor-provided anonymized event dataset only",
   "honesty_notice": "The dataset does not contain measured congestion, vehicle counts, travel time, or delay duration. Scores represent operational traffic impact risk.",
   "data_quality": {
@@ -45,6 +45,9 @@
     "average_forecast_confidence": 82.4,
     "events_with_diversion_candidates": 8173,
     "post_event_review_queue": 680,
+    "cctv_cameras": 56,
+    "cctv_attention_feeds": 47,
+    "visual_confirmation_feeds": 51,
     "planned_events": 467,
     "unplanned_events": 7706
   },
@@ -76,13 +79,20 @@
     {
       "area": "Event Intelligence",
       "before": 50,
-      "after": 90,
-      "upgrade": "Adds attendance pressure, post-event learning design, model benchmarks, and intervention planning fields."
+      "after": 94,
+      "upgrade": "Adds attendance pressure, CCTV visual verification layer, post-event learning design, model benchmarks, and intervention planning fields."
+    },
+    {
+      "area": "CCTV Visual Operations",
+      "before": 0,
+      "after": 78,
+      "upgrade": "Adds prototype camera wall, event-linked simulated feeds, detection overlays, density scoring, and production integration path."
     }
   ],
   "operational_pipeline": [
     "Historical Events",
     "Traffic Impact Assessment",
+    "CCTV Visual Verification",
     "Attendance Pressure Modeling",
     "Dynamic Resource Allocation",
     "Barricade Strategy",

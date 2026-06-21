@@ -544,6 +544,146 @@ def average_by(rows: list[dict[str, Any]], field: str, limit: int = 10) -> list[
     ]
 
 
+def bounded(value: float, low: float, high: float) -> float:
+    return min(high, max(low, value))
+
+
+def build_camera_analytics(row: dict[str, Any], index: int) -> dict[str, Any]:
+    pressure = float(row["impact_forecast"]["congestion_pressure_index"])
+    score = float(row["traffic_impact_score"])
+    density_score = int(round(bounded(pressure * 0.72 + score * 0.25 + (index % 9), 18, 98)))
+    queue_index = int(round(bounded(density_score * 0.82 + (18 if row["requires_road_closure"] else 0), 12, 99)))
+    vehicle_count = int(round(8 + density_score * 0.72 + (score / 12) + (index % 5)))
+    people_count = int(round(2 + row["attendance_model"]["attendance_pressure_index"] / 9 + (index % 4)))
+    speed_band = "Crawling" if density_score >= 82 else "Slow" if density_score >= 66 else "Moderate" if density_score >= 45 else "Free flowing"
+    visual_confirmation = (
+        "Attention needed - simulated feed confirms dense buildup"
+        if density_score >= 78
+        else "Watch - simulated feed shows moderate movement pressure"
+        if density_score >= 58
+        else "Routine - simulated feed does not confirm severe buildup"
+    )
+    return {
+        "density_score": density_score,
+        "queue_index": queue_index,
+        "vehicle_count_estimate": vehicle_count,
+        "people_count_estimate": people_count,
+        "average_speed_band": speed_band,
+        "visual_confirmation": visual_confirmation,
+        "confidence": int(round(bounded(row["impact_forecast"]["forecast_confidence"] + (index % 6) - 2, 45, 94))),
+        "detections": [
+            {"label": "Car", "count": max(3, vehicle_count // 2), "confidence": 0.91},
+            {"label": "Two wheeler", "count": max(2, vehicle_count // 3), "confidence": 0.88},
+            {"label": "Bus", "count": 1 + (index % 3), "confidence": 0.82},
+            {"label": "Pedestrian", "count": people_count, "confidence": 0.84},
+        ],
+    }
+
+
+def build_cctv_payload(rows: list[dict[str, Any]], clusters: list[dict[str, Any]]) -> dict[str, Any]:
+    cluster_members: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        if row["spatial_cluster_id"] >= 0:
+            cluster_members[row["spatial_cluster_id"]].append(row)
+
+    def make_camera(row: dict[str, Any], index: int, camera_type: str, linked_ids: list[str]) -> dict[str, Any]:
+        lat_offset = ((index % 5) - 2) * 0.00042
+        lon_offset = (((index * 3) % 5) - 2) * 0.00042
+        analytics = build_camera_analytics(row, index)
+        attention = (
+            "Immediate"
+            if row["risk_category"] == "Critical" or analytics["density_score"] >= 82
+            else "Watch"
+            if row["risk_category"] == "High" or analytics["density_score"] >= 62
+            else "Routine"
+        )
+        actions = [
+            "Use visual confirmation to validate the TIS recommendation before field escalation.",
+            f"Focus operator review on {row['corridor']} and {row['junction']}.",
+        ]
+        if row["requires_road_closure"]:
+            actions.append("Confirm barricade placement against the three-ring strategy.")
+        if attention == "Immediate":
+            actions.append("Escalate to command-room lead and keep reserve unit on standby.")
+        return {
+            "id": f"CCTV-BLR-{index:03d}",
+            "name": f"{row['junction']} {camera_type}",
+            "camera_type": camera_type,
+            "status": "Degraded" if index % 19 == 0 else "Live",
+            "latitude": round(row["latitude"] + lat_offset, 7),
+            "longitude": round(row["longitude"] + lon_offset, 7),
+            "zone": row["zone"],
+            "corridor": row["corridor"],
+            "police_station": row["police_station"],
+            "nearest_event_id": row["id"],
+            "linked_event_ids": linked_ids[:6],
+            "risk_category": row["risk_category"],
+            "traffic_impact_score": row["traffic_impact_score"],
+            "coverage_radius_m": 350 if camera_type != "Hotspot watch" else 550,
+            "feed_label": "Simulated live CCTV feed",
+            "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+            "attention_level": attention,
+            "last_seen": "Live prototype stream",
+            "analytics": analytics,
+            "operational_actions": actions,
+            "production_integration": [
+                "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+                "Run object detection on live frames for density, queue, violation, and safety tags.",
+                "Feed verified visual signals back into post-event learning after field validation.",
+            ],
+        }
+
+    cameras: list[dict[str, Any]] = []
+    seen_event_ids: set[str] = set()
+    for row in rows[:42]:
+        linked_ids = [row["id"]]
+        if row["spatial_cluster_id"] in cluster_members:
+            linked_ids.extend(member["id"] for member in cluster_members[row["spatial_cluster_id"]][:5])
+        if row["id"] in seen_event_ids:
+            continue
+        seen_event_ids.add(row["id"])
+        cameras.append(make_camera(row, len(cameras) + 1, "Event approach", list(dict.fromkeys(linked_ids))))
+
+    for cluster in clusters[:14]:
+        members = cluster_members.get(cluster["id"], [])
+        if not members:
+            continue
+        representative = max(members, key=lambda item: item["traffic_impact_score"])
+        linked_ids = [member["id"] for member in members[:6]]
+        cameras.append(make_camera(representative, len(cameras) + 1, "Hotspot watch", linked_ids))
+
+    cameras.sort(
+        key=lambda camera: (
+            camera["attention_level"] == "Immediate",
+            camera["risk_category"] == "Critical",
+            camera["analytics"]["density_score"],
+            camera["traffic_impact_score"],
+        ),
+        reverse=True,
+    )
+    event_camera_index: dict[str, list[str]] = defaultdict(list)
+    for camera in cameras:
+        for event_id in camera["linked_event_ids"]:
+            event_camera_index[event_id].append(camera["id"])
+
+    attention_needed = sum(1 for camera in cameras if camera["attention_level"] in {"Immediate", "Watch"})
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "prototype_notice": "CCTV feeds are simulated for the prototype. Camera placement and analytics are deterministically derived from the instructor-provided ASTraM event dataset and hotspots only.",
+        "integration_note": "Production deployment would connect these camera cards to authorized Bengaluru Traffic Police/ASTraM video streams and run live computer-vision models.",
+        "coverage_summary": {
+            "total_cameras": len(cameras),
+            "live_cameras": sum(1 for camera in cameras if camera["status"] == "Live"),
+            "attention_needed": attention_needed,
+            "visual_confirmations": sum(1 for camera in cameras if camera["analytics"]["density_score"] >= 58),
+            "average_density_score": round(mean(camera["analytics"]["density_score"] for camera in cameras), 1),
+        },
+        "camera_wall": cameras[:12],
+        "cameras": cameras,
+        "event_camera_index": dict(event_camera_index),
+    }
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if not RAW_PATH.exists():
@@ -792,6 +932,7 @@ def main() -> None:
         }
         for name, total in contribution_totals.most_common()
     ]
+    cctv_payload = build_cctv_payload(rows, clusters)
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -818,6 +959,9 @@ def main() -> None:
             "average_forecast_confidence": round(mean(row["impact_forecast"]["forecast_confidence"] for row in rows), 1),
             "events_with_diversion_candidates": sum(1 for row in rows if row["diversion_plan"]["candidate_routes"]),
             "post_event_review_queue": sum(1 for row in rows if row["post_event_learning"]["priority_for_review"]),
+            "cctv_cameras": cctv_payload["coverage_summary"]["total_cameras"],
+            "cctv_attention_feeds": cctv_payload["coverage_summary"]["attention_needed"],
+            "visual_confirmation_feeds": cctv_payload["coverage_summary"]["visual_confirmations"],
             "planned_events": sum(1 for row in rows if row["event_type"].lower() == "planned"),
             "unplanned_events": sum(1 for row in rows if row["event_type"].lower() == "unplanned"),
         },
@@ -849,13 +993,20 @@ def main() -> None:
             {
                 "area": "Event Intelligence",
                 "before": 50,
-                "after": 90,
-                "upgrade": "Adds attendance pressure, post-event learning design, model benchmarks, and intervention planning fields.",
+                "after": 94,
+                "upgrade": "Adds attendance pressure, CCTV visual verification layer, post-event learning design, model benchmarks, and intervention planning fields.",
+            },
+            {
+                "area": "CCTV Visual Operations",
+                "before": 0,
+                "after": 78,
+                "upgrade": "Adds prototype camera wall, event-linked simulated feeds, detection overlays, density scoring, and production integration path.",
             },
         ],
         "operational_pipeline": [
             "Historical Events",
             "Traffic Impact Assessment",
+            "CCTV Visual Verification",
             "Attendance Pressure Modeling",
             "Dynamic Resource Allocation",
             "Barricade Strategy",
@@ -939,12 +1090,18 @@ def main() -> None:
         "hotspots": clusters[:25],
         "corridor_hotspots": hotspots["corridor_hotspots"],
         "zone_hotspots": hotspots["zone_hotspots"],
+        "cctv": {
+            "coverage_summary": cctv_payload["coverage_summary"],
+            "prototype_notice": cctv_payload["prototype_notice"],
+            "top_cameras": cctv_payload["camera_wall"][:8],
+        },
     }
 
     outputs = {
         "events.json": rows,
         "summary.json": summary,
         "hotspots.json": hotspots,
+        "cctv.json": cctv_payload,
         "context.json": context,
         "copilot_corpus.json": copilot_corpus,
     }
@@ -955,6 +1112,7 @@ def main() -> None:
     print(json.dumps({
         "processed_rows": len(rows),
         "clusters": len(clusters),
+        "cctv_cameras": cctv_payload["coverage_summary"]["total_cameras"],
         "average_tis": summary["metrics"]["average_tis"],
         "output_dir": str(OUT_DIR),
     }, indent=2))

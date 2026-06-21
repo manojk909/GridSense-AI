@@ -2,7 +2,7 @@
 
 AI-powered Traffic Operations Copilot for Bengaluru Traffic Police, built for Flipkart Gridlock 2.0.
 
-GridSense AI turns the instructor-provided ASTraM event dataset into an operations dashboard for event impact scoring, hotspot discovery, manpower planning, barricading advisories, scenario simulation, and offline traffic-copilot answers.
+GridSense AI turns the instructor-provided ASTraM event dataset into an operations dashboard for event impact scoring, hotspot discovery, CCTV visual operations, manpower planning, barricading advisories, scenario simulation, and offline traffic-copilot answers.
 
 ## What This Prototype Does
 
@@ -15,6 +15,7 @@ GridSense AI turns the instructor-provided ASTraM event dataset into an operatio
 - Recommends officers, reserve pool, shift blocks, barricades, patrol units, and response priority.
 - Generates three-ring barricading strategies with field-validatable control points.
 - Provides dataset-only diversion plans with lower-risk corridor ranking and expected risk reduction.
+- Adds a **CCTV Command Center** with event-linked simulated live feeds, object-detection overlays, density scoring, queue indicators, and operator actions.
 - Defines a post-event learning loop for future recalibration.
 - Renders a Mapbox-based Bengaluru operations map with heatmap and event layers.
 - Includes an offline copilot that answers from processed local dataset insights.
@@ -25,7 +26,7 @@ This project uses only the provided ASTraM anonymized event dataset.
 
 The dataset does **not** include measured congestion labels, vehicle counts, travel time, or delay duration. Therefore, GridSense AI does not claim to predict measured congestion. It predicts an operational traffic-impact risk score.
 
-Mapbox is used only for map rendering.
+Mapbox is used only for map rendering. The CCTV module uses simulated prototype feeds generated from ASTraM event coordinates and DBSCAN hotspots; it does not use external CCTV footage or external training data.
 
 ## Improvement Areas Addressed
 
@@ -35,13 +36,15 @@ Mapbox is used only for map rendering.
 | Manpower Recommendation | 30% | Dynamic allocation score, reserve officers, and shift blocks |
 | Barricading Recommendation | 20% | Three-ring barricade strategy and generated control points |
 | Diversion Planning | 10% | Same-zone lower-risk corridor ranking and risk-reduction score |
-| Event Intelligence | 50% | Attendance pressure, post-event learning, model benchmarks, and intervention plan |
+| Event Intelligence | 50% | Attendance pressure, CCTV visual verification, post-event learning, model benchmarks, and intervention plan |
+| CCTV Visual Operations | 0% | Prototype camera wall, event-linked feeds, detection overlays, and production integration path |
 
 The operational flow is:
 
 ```text
 Historical Events
 -> Traffic Impact Assessment
+-> CCTV Visual Verification
 -> Attendance Pressure Modeling
 -> Dynamic Resource Allocation
 -> Barricade Strategy
@@ -162,6 +165,7 @@ scripts\run-prod.cmd
 - `GET /api/summary`
 - `GET /api/events`
 - `GET /api/hotspots`
+- `GET /api/cctv`
 - `POST /api/simulate`
 - `POST /api/copilot`
 

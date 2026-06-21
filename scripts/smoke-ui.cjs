@@ -34,6 +34,10 @@ async function main() {
   await page.waitForTimeout(3000);
   const mapCanvas = await page.locator("canvas").count();
 
+  await page.getByRole("button", { name: "CCTV", exact: true }).click();
+  await page.waitForTimeout(1500);
+  const cctvText = await page.locator("body").innerText();
+
   await page.getByRole("button", { name: "Resources" }).click();
   await page.waitForTimeout(1000);
   const resourceText = await page.locator("body").innerText();
@@ -44,6 +48,7 @@ async function main() {
   const simulatorText = await page.locator("body").innerText();
 
   await page.getByRole("button", { name: "Copilot" }).click();
+  await page.locator("textarea").fill("Show CCTV camera status and visual confirmation.");
   await page.getByRole("button", { name: "Ask Copilot" }).click();
   await page.waitForTimeout(1000);
   const copilotText = await page.locator("body").innerText();
@@ -64,10 +69,11 @@ async function main() {
         hasNotice: initialText.includes("operational traffic impact risk"),
         hasImplementationLift,
         mapCanvas,
+        cctvWorked: cctvText.includes("CCTV Command Center") && cctvText.includes("Simulated live CCTV feed"),
         mobileNoPageOverflow,
         resourcePlannerWorked: resourceText.includes("Dynamic Resource Planner") && resourceText.includes("PLAN QUALITY"),
         simulatorWorked: simulatorText.includes("Scenario TIS") || simulatorText.includes("Baseline TIS"),
-        copilotWorked: copilotText.includes("ASTraM") || copilotText.includes("Citywide operational risk"),
+        copilotWorked: copilotText.includes("CCTV Command Center") || copilotText.includes("Citywide operational risk"),
         failedResponses,
         errors
       },

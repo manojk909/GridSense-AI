@@ -17,6 +17,7 @@ type CityMapProps = {
   clusters: HotspotCluster[];
   heatmapPoints: HeatPoint[];
   mode?: "events" | "hotspots";
+  onEventSelect?: (eventId: string) => void;
 };
 
 const RISK_COLOR: Record<string, string> = {
@@ -87,13 +88,18 @@ function clusterFeatureCollection(clusters: HotspotCluster[]) {
   } as GeoJSON.FeatureCollection<GeoJSON.Point>;
 }
 
-export function CityMap({ events, clusters, heatmapPoints, mode = "events" }: CityMapProps) {
+export function CityMap({ events, clusters, heatmapPoints, mode = "events", onEventSelect }: CityMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
+  const onEventSelectRef = useRef(onEventSelect);
   const heatData = useMemo(() => featureCollection(heatmapPoints), [heatmapPoints]);
   const eventData = useMemo(() => eventFeatureCollection(events), [events]);
   const clusterData = useMemo(() => clusterFeatureCollection(clusters), [clusters]);
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+
+  useEffect(() => {
+    onEventSelectRef.current = onEventSelect;
+  }, [onEventSelect]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current || !token) {
@@ -177,6 +183,9 @@ export function CityMap({ events, clusters, heatmapPoints, mode = "events" }: Ci
         }
         const props = feature.properties || {};
         const coordinates = feature.geometry.coordinates.slice() as [number, number];
+        if (props.id) {
+          onEventSelectRef.current?.(String(props.id));
+        }
         new mapboxgl.Popup({ closeButton: false })
           .setLngLat(coordinates)
           .setHTML(

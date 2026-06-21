@@ -1,0 +1,5236 @@
+{
+  "generated_at": "2026-06-20T19:13:18.152265+00:00",
+  "prototype_notice": "CCTV feeds are simulated for the prototype. Camera placement and analytics are deterministically derived from the instructor-provided ASTraM event dataset and hotspots only.",
+  "integration_note": "Production deployment would connect these camera cards to authorized Bengaluru Traffic Police/ASTraM video streams and run live computer-vision models.",
+  "coverage_summary": {
+    "total_cameras": 56,
+    "live_cameras": 54,
+    "attention_needed": 47,
+    "visual_confirmations": 51,
+    "average_density_score": 75.9
+  },
+  "camera_wall": [
+    {
+      "id": "CCTV-BLR-043",
+      "name": "SantheCircle Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0995284,
+      "longitude": 77.5980096,
+      "zone": "North Zone 2",
+      "corridor": "Bellary Road 2",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID006893",
+      "linked_event_ids": [
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660",
+        "FKID002486"
+      ],
+      "risk_category": "Critical",
+      "traffic_impact_score": 80.2,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 89,
+        "queue_index": 91,
+        "vehicle_count_estimate": 82,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 75,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 41,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 27,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 2 and SantheCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-001",
+      "name": "SantheCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0986884,
+      "longitude": 77.5975896,
+      "zone": "North Zone 2",
+      "corridor": "Bellary Road 2",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID006893",
+      "linked_event_ids": [
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "Critical",
+      "traffic_impact_score": 80.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 83,
+        "queue_index": 86,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 9,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 75,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 2 and SantheCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-008",
+      "name": "BEL Circle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0464703,
+      "longitude": 77.5568709,
+      "zone": "North Zone 2",
+      "corridor": "ORR North 2",
+      "police_station": "Jalahalli",
+      "nearest_event_id": "FKID007729",
+      "linked_event_ids": [
+        "FKID007729",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 88,
+        "queue_index": 90,
+        "vehicle_count_estimate": 81,
+        "people_count_estimate": 8,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 72,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 40,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 27,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on ORR North 2 and BEL Circle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-006",
+      "name": "SubbannaJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9828268,
+      "longitude": 77.5775777,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "High ground",
+      "nearest_event_id": "FKID002486",
+      "linked_event_ids": [
+        "FKID002486",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 92,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and SubbannaJunction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-007",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.990028,
+      "longitude": 77.4867735,
+      "zone": "West Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Kamakshipalya",
+      "nearest_event_id": "FKID004711",
+      "linked_event_ids": [
+        "FKID004711",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 78,
+        "people_count_estimate": 16,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 87,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 16,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-017",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9641735,
+      "longitude": 77.5693815,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Chamarajpet",
+      "nearest_event_id": "FKID001135",
+      "linked_event_ids": [
+        "FKID001135",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 78,
+        "people_count_estimate": 10,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 61,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-026",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0018304,
+      "longitude": 77.5726338,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "Sadashivanagar",
+      "nearest_event_id": "FKID000099",
+      "linked_event_ids": [
+        "FKID000099",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 7,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 80,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-005",
+      "name": "UpparpetJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9735454,
+      "longitude": 77.5739585,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Upparpet",
+      "nearest_event_id": "FKID007660",
+      "linked_event_ids": [
+        "FKID007660",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 77.0,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 85,
+        "queue_index": 88,
+        "vehicle_count_estimate": 76,
+        "people_count_estimate": 10,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and UpparpetJunction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-035",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9631954,
+      "longitude": 77.5814156,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID000427",
+      "linked_event_ids": [
+        "FKID000427",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 85,
+        "queue_index": 88,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 9,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 83,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-004",
+      "name": "SantheCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0985485,
+      "longitude": 77.5984317,
+      "zone": "Unmapped Zone",
+      "corridor": "Bellary Road 2",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID001670",
+      "linked_event_ids": [
+        "FKID001670",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 77.1,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 79,
+        "people_count_estimate": 8,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 70,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 2 and SantheCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-014",
+      "name": "Trilight Circle,Race course Road Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9850961,
+      "longitude": 77.5824076,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "High ground",
+      "nearest_event_id": "FKID002354",
+      "linked_event_ids": [
+        "FKID002354",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 75.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 79,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Trilight Circle,Race course Road.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-025",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9895309,
+      "longitude": 77.4865156,
+      "zone": "West Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Kamakshipalya",
+      "nearest_event_id": "FKID004771",
+      "linked_event_ids": [
+        "FKID004771",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 14,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 87,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 14,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "id": "CCTV-BLR-043",
+      "name": "SantheCircle Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0995284,
+      "longitude": 77.5980096,
+      "zone": "North Zone 2",
+      "corridor": "Bellary Road 2",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID006893",
+      "linked_event_ids": [
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660",
+        "FKID002486"
+      ],
+      "risk_category": "Critical",
+      "traffic_impact_score": 80.2,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 89,
+        "queue_index": 91,
+        "vehicle_count_estimate": 82,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 75,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 41,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 27,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 2 and SantheCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-001",
+      "name": "SantheCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0986884,
+      "longitude": 77.5975896,
+      "zone": "North Zone 2",
+      "corridor": "Bellary Road 2",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID006893",
+      "linked_event_ids": [
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "Critical",
+      "traffic_impact_score": 80.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 83,
+        "queue_index": 86,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 9,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 75,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 2 and SantheCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-008",
+      "name": "BEL Circle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0464703,
+      "longitude": 77.5568709,
+      "zone": "North Zone 2",
+      "corridor": "ORR North 2",
+      "police_station": "Jalahalli",
+      "nearest_event_id": "FKID007729",
+      "linked_event_ids": [
+        "FKID007729",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 88,
+        "queue_index": 90,
+        "vehicle_count_estimate": 81,
+        "people_count_estimate": 8,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 72,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 40,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 27,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on ORR North 2 and BEL Circle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-006",
+      "name": "SubbannaJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9828268,
+      "longitude": 77.5775777,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "High ground",
+      "nearest_event_id": "FKID002486",
+      "linked_event_ids": [
+        "FKID002486",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 92,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and SubbannaJunction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-007",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.990028,
+      "longitude": 77.4867735,
+      "zone": "West Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Kamakshipalya",
+      "nearest_event_id": "FKID004711",
+      "linked_event_ids": [
+        "FKID004711",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 78,
+        "people_count_estimate": 16,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 87,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 16,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-017",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9641735,
+      "longitude": 77.5693815,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Chamarajpet",
+      "nearest_event_id": "FKID001135",
+      "linked_event_ids": [
+        "FKID001135",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 78,
+        "people_count_estimate": 10,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 61,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-026",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0018304,
+      "longitude": 77.5726338,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "Sadashivanagar",
+      "nearest_event_id": "FKID000099",
+      "linked_event_ids": [
+        "FKID000099",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 86,
+        "queue_index": 89,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 7,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 80,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-005",
+      "name": "UpparpetJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9735454,
+      "longitude": 77.5739585,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Upparpet",
+      "nearest_event_id": "FKID007660",
+      "linked_event_ids": [
+        "FKID007660",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 77.0,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 85,
+        "queue_index": 88,
+        "vehicle_count_estimate": 76,
+        "people_count_estimate": 10,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and UpparpetJunction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-035",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9631954,
+      "longitude": 77.5814156,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID000427",
+      "linked_event_ids": [
+        "FKID000427",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 85,
+        "queue_index": 88,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 9,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 83,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-004",
+      "name": "SantheCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0985485,
+      "longitude": 77.5984317,
+      "zone": "Unmapped Zone",
+      "corridor": "Bellary Road 2",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID001670",
+      "linked_event_ids": [
+        "FKID001670",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 77.1,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 79,
+        "people_count_estimate": 8,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 70,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 2 and SantheCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-014",
+      "name": "Trilight Circle,Race course Road Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9850961,
+      "longitude": 77.5824076,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "High ground",
+      "nearest_event_id": "FKID002354",
+      "linked_event_ids": [
+        "FKID002354",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 75.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 79,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Trilight Circle,Race course Road.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-025",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9895309,
+      "longitude": 77.4865156,
+      "zone": "West Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Kamakshipalya",
+      "nearest_event_id": "FKID004771",
+      "linked_event_ids": [
+        "FKID004771",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 14,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 87,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 14,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-034",
+      "name": "BloodBankCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9629888,
+      "longitude": 77.5946499,
+      "zone": "Central Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Ashok Nagar",
+      "nearest_event_id": "FKID006813",
+      "linked_event_ids": [
+        "FKID006813",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.5,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 84,
+        "queue_index": 87,
+        "vehicle_count_estimate": 79,
+        "people_count_estimate": 9,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 39,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 26,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and BloodBankCircle.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-003",
+      "name": "SubedarChatramRd near SheshadripuramPS Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9891446,
+      "longitude": 77.5749449,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Sheshadripuram",
+      "nearest_event_id": "FKID006648",
+      "linked_event_ids": [
+        "FKID006648",
+        "FKID006893",
+        "FKID006647",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 77.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 83,
+        "queue_index": 86,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 12,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 12,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and SubedarChatramRd near SheshadripuramPS.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-013",
+      "name": "SubbannaJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9831277,
+      "longitude": 77.5775693,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "High ground",
+      "nearest_event_id": "FKID006030",
+      "linked_event_ids": [
+        "FKID006030",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 75.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 83,
+        "queue_index": 86,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 10,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 93,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and SubbannaJunction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-015",
+      "name": "UniversityJunc(Janabharti) Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9354641,
+      "longitude": 77.5116171,
+      "zone": "West Zone 1",
+      "corridor": "Mysore Road",
+      "police_station": "Jnanabharathi",
+      "nearest_event_id": "FKID007646",
+      "linked_event_ids": [
+        "FKID007646",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 75.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 83,
+        "queue_index": 86,
+        "vehicle_count_estimate": 74,
+        "people_count_estimate": 12,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 73,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 12,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and UniversityJunc(Janabharti).",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-023",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9589194,
+      "longitude": 77.6025938,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "Ashok Nagar",
+      "nearest_event_id": "FKID000827",
+      "linked_event_ids": [
+        "FKID000827",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 83,
+        "queue_index": 86,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 83,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-002",
+      "name": "SubedarChatramRd near SheshadripuramPS Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9887246,
+      "longitude": 77.5736849,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Sheshadripuram",
+      "nearest_event_id": "FKID006647",
+      "linked_event_ids": [
+        "FKID006647",
+        "FKID006893",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 77.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 82,
+        "queue_index": 85,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 11,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and SubedarChatramRd near SheshadripuramPS.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-012",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0248346,
+      "longitude": 77.5820379,
+      "zone": "Unmapped Zone",
+      "corridor": "Bellary Road 1",
+      "police_station": "Kodigehalli",
+      "nearest_event_id": "FKID002312",
+      "linked_event_ids": [
+        "FKID002312",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 75.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 82,
+        "queue_index": 85,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 8,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 57,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 1 and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-022",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0149535,
+      "longitude": 77.6538019,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "Banaswadi",
+      "nearest_event_id": "FKID001734",
+      "linked_event_ids": [
+        "FKID001734",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.3,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 82,
+        "queue_index": 85,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 15,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 82,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 15,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-024",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9701917,
+      "longitude": 77.7006465,
+      "zone": "Unmapped Zone",
+      "corridor": "ORR East 2",
+      "police_station": "HAL Old Airport",
+      "nearest_event_id": "FKID001002",
+      "linked_event_ids": [
+        "FKID001002",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.2,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Immediate",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 82,
+        "queue_index": 85,
+        "vehicle_count_estimate": 77,
+        "people_count_estimate": 8,
+        "average_speed_band": "Crawling",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 78,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on ORR East 2 and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy.",
+        "Escalate to command-room lead and keep reserve unit on standby."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-011",
+      "name": "KrishnaFlourMill Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.984641,
+      "longitude": 77.5725547,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Sheshadripuram",
+      "nearest_event_id": "FKID000898",
+      "linked_event_ids": [
+        "FKID000898",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.1,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 81,
+        "queue_index": 84,
+        "vehicle_count_estimate": 74,
+        "people_count_estimate": 12,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 12,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and KrishnaFlourMill.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-016",
+      "name": "K R Circle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9752319,
+      "longitude": 77.5879313,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID007263",
+      "linked_event_ids": [
+        "FKID007263",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.9,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 81,
+        "queue_index": 84,
+        "vehicle_count_estimate": 74,
+        "people_count_estimate": 5,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 5,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and K R Circle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-010",
+      "name": "KrishnaFlourMill Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.984221,
+      "longitude": 77.5712947,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Sheshadripuram",
+      "nearest_event_id": "FKID000894",
+      "linked_event_ids": [
+        "FKID000894",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.1,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 80,
+        "queue_index": 84,
+        "vehicle_count_estimate": 72,
+        "people_count_estimate": 11,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and KrishnaFlourMill.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-029",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9533655,
+      "longitude": 77.5413111,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Byatarayanapura",
+      "nearest_event_id": "FKID002813",
+      "linked_event_ids": [
+        "FKID002813",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 80,
+        "queue_index": 84,
+        "vehicle_count_estimate": 76,
+        "people_count_estimate": 7,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 83,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-031",
+      "name": "UniversityJunc(Janabharti) Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9359704,
+      "longitude": 77.5128815,
+      "zone": "West Zone 1",
+      "corridor": "Mysore Road",
+      "police_station": "Jnanabharathi",
+      "nearest_event_id": "FKID007681",
+      "linked_event_ids": [
+        "FKID007681",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 80,
+        "queue_index": 84,
+        "vehicle_count_estimate": 73,
+        "people_count_estimate": 12,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 71,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 12,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and UniversityJunc(Janabharti).",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-039",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0303173,
+      "longitude": 77.5865918,
+      "zone": "North Zone 2",
+      "corridor": "Bellary Road 1",
+      "police_station": "Kodigehalli",
+      "nearest_event_id": "FKID004928",
+      "linked_event_ids": [
+        "FKID004928",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.3,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 80,
+        "queue_index": 84,
+        "vehicle_count_estimate": 76,
+        "people_count_estimate": 9,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 69,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 38,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 1 and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-009",
+      "name": "SandeepUnnikrishnan-Yelhanka Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.1016967,
+      "longitude": 77.582507,
+      "zone": "North Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID007189",
+      "linked_event_ids": [
+        "FKID007189",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 76.3,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 79,
+        "queue_index": 83,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 6,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and SandeepUnnikrishnan-Yelhanka.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-019",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Degraded",
+      "latitude": 12.9452466,
+      "longitude": 77.6978095,
+      "zone": "East Zone 1",
+      "corridor": "ORR East 1",
+      "police_station": "HAL Old Airport",
+      "nearest_event_id": "FKID005343",
+      "linked_event_ids": [
+        "FKID005343",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 79,
+        "queue_index": 83,
+        "vehicle_count_estimate": 75,
+        "people_count_estimate": 11,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 68,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 25,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on ORR East 1 and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-028",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9636533,
+      "longitude": 77.5829544,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID002776",
+      "linked_event_ids": [
+        "FKID002776",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 79,
+        "queue_index": 83,
+        "vehicle_count_estimate": 74,
+        "people_count_estimate": 6,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 82,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-033",
+      "name": "HudsonCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9681856,
+      "longitude": 77.5889459,
+      "zone": "Central Zone 2",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID007151",
+      "linked_event_ids": [
+        "FKID007151",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.6,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 79,
+        "queue_index": 83,
+        "vehicle_count_estimate": 74,
+        "people_count_estimate": 6,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and HudsonCircle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-038",
+      "name": "UpparpetJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Degraded",
+      "latitude": 12.9746608,
+      "longitude": 77.5753136,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Upparpet",
+      "nearest_event_id": "FKID007636",
+      "linked_event_ids": [
+        "FKID007636",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 79,
+        "queue_index": 83,
+        "vehicle_count_estimate": 74,
+        "people_count_estimate": 11,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 37,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and UpparpetJunction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-042",
+      "name": "K R Circle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.976525,
+      "longitude": 77.5859683,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID006526",
+      "linked_event_ids": [
+        "FKID006526",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.1,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 79,
+        "queue_index": 83,
+        "vehicle_count_estimate": 73,
+        "people_count_estimate": 7,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 92,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and K R Circle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-018",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9843709,
+      "longitude": 77.5295051,
+      "zone": "West Zone 1",
+      "corridor": "Magadi Road",
+      "police_station": "Kamakshipalya",
+      "nearest_event_id": "FKID005432",
+      "linked_event_ids": [
+        "FKID005432",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.8,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 78,
+        "queue_index": 82,
+        "vehicle_count_estimate": 73,
+        "people_count_estimate": 10,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 58,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Magadi Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-027",
+      "name": "Unmapped Junction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9632375,
+      "longitude": 77.5817465,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID002769",
+      "linked_event_ids": [
+        "FKID002769",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 78,
+        "queue_index": 82,
+        "vehicle_count_estimate": 72,
+        "people_count_estimate": 9,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 81,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-032",
+      "name": "K R Circle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9760586,
+      "longitude": 77.5869968,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Cubbon Park",
+      "nearest_event_id": "FKID006315",
+      "linked_event_ids": [
+        "FKID006315",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.6,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 78,
+        "queue_index": 82,
+        "vehicle_count_estimate": 72,
+        "people_count_estimate": 13,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 13,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and K R Circle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-037",
+      "name": "BucheryJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9497527,
+      "longitude": 77.6201434,
+      "zone": "Central Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Adugodi",
+      "nearest_event_id": "FKID007137",
+      "linked_event_ids": [
+        "FKID007137",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 78,
+        "queue_index": 82,
+        "vehicle_count_estimate": 72,
+        "people_count_estimate": 10,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 93,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 10,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and BucheryJunction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-041",
+      "name": "PoliceCornerJunc Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9668536,
+      "longitude": 77.5877298,
+      "zone": "Central Zone 2",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID005902",
+      "linked_event_ids": [
+        "FKID005902",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.1,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 78,
+        "queue_index": 82,
+        "vehicle_count_estimate": 71,
+        "people_count_estimate": 6,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Attention needed - simulated feed confirms dense buildup",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 35,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 23,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and PoliceCornerJunc.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-021",
+      "name": "TownhallJunction Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9629686,
+      "longitude": 77.5838922,
+      "zone": "Central Zone 2",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID006606",
+      "linked_event_ids": [
+        "FKID006606",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.5,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 77,
+        "queue_index": 81,
+        "vehicle_count_estimate": 71,
+        "people_count_estimate": 6,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 35,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 23,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and TownhallJunction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-040",
+      "name": "K R Circle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9747863,
+      "longitude": 77.585993,
+      "zone": "Central Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID007180",
+      "linked_event_ids": [
+        "FKID007180",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.3,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 77,
+        "queue_index": 81,
+        "vehicle_count_estimate": 70,
+        "people_count_estimate": 5,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 35,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 23,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 5,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and K R Circle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-020",
+      "name": "MekhriCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 13.0136833,
+      "longitude": 77.5831469,
+      "zone": "North Zone 2",
+      "corridor": "Bellary Road 1",
+      "police_station": "Sadashivanagar",
+      "nearest_event_id": "FKID006233",
+      "linked_event_ids": [
+        "FKID006233",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 74.5,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 76,
+        "queue_index": 80,
+        "vehicle_count_estimate": 69,
+        "people_count_estimate": 6,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 74,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 34,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 23,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Bellary Road 1 and MekhriCircle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-030",
+      "name": "HudsonCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9662007,
+      "longitude": 77.587496,
+      "zone": "Central Zone 2",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID007237",
+      "linked_event_ids": [
+        "FKID007237",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.7,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 76,
+        "queue_index": 80,
+        "vehicle_count_estimate": 69,
+        "people_count_estimate": 11,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 70,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 34,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 23,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and HudsonCircle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-044",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0501657,
+      "longitude": 77.645601,
+      "zone": "East Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Hennuru",
+      "nearest_event_id": "FKID004653",
+      "linked_event_ids": [
+        "FKID004653",
+        "FKID005111",
+        "FKID005091",
+        "FKID005652",
+        "FKID004823",
+        "FKID004947"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 68.7,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 76,
+        "queue_index": 80,
+        "vehicle_count_estimate": 72,
+        "people_count_estimate": 9,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 88,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 36,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 24,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 9,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-036",
+      "name": "HudsonCircle Event approach",
+      "camera_type": "Event approach",
+      "status": "Live",
+      "latitude": 12.9673985,
+      "longitude": 77.5890946,
+      "zone": "Central Zone 2",
+      "corridor": "Mysore Road",
+      "police_station": "Halasuru Gate",
+      "nearest_event_id": "FKID006314",
+      "linked_event_ids": [
+        "FKID006314",
+        "FKID006893",
+        "FKID006647",
+        "FKID006648",
+        "FKID001670",
+        "FKID007660"
+      ],
+      "risk_category": "High",
+      "traffic_impact_score": 73.4,
+      "coverage_radius_m": 350,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 73,
+        "queue_index": 78,
+        "vehicle_count_estimate": 68,
+        "people_count_estimate": 13,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 64,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 34,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 22,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 13,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and HudsonCircle.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-049",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0672621,
+      "longitude": 77.6407649,
+      "zone": "East Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Hennuru",
+      "nearest_event_id": "FKID004337",
+      "linked_event_ids": [
+        "FKID004337",
+        "FKID005434",
+        "FKID004767",
+        "FKID005262",
+        "FKID002059",
+        "FKID004658"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 63.3,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 68,
+        "queue_index": 74,
+        "vehicle_count_estimate": 66,
+        "people_count_estimate": 7,
+        "average_speed_band": "Slow",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 87,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 33,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 22,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-050",
+      "name": "Peenya2ndStageBusStand Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.008908,
+      "longitude": 77.5050388,
+      "zone": "West Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Peenya",
+      "nearest_event_id": "FKID006631",
+      "linked_event_ids": [
+        "FKID006631",
+        "FKID000044",
+        "FKID006440",
+        "FKID000759",
+        "FKID002506",
+        "FKID000064"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 60.3,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 63,
+        "queue_index": 70,
+        "vehicle_count_estimate": 58,
+        "people_count_estimate": 7,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 29,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 19,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Peenya2ndStageBusStand.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-051",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 12.9036508,
+      "longitude": 77.4709264,
+      "zone": "Unmapped Zone",
+      "corridor": "Mysore Road",
+      "police_station": "Kengeri",
+      "nearest_event_id": "FKID002008",
+      "linked_event_ids": [
+        "FKID002008",
+        "FKID001970",
+        "FKID002057",
+        "FKID002015",
+        "FKID005555",
+        "FKID005471"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 57.8,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Watch",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 62,
+        "queue_index": 69,
+        "vehicle_count_estimate": 58,
+        "people_count_estimate": 15,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 64,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 29,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 19,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 15,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-048",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0222122,
+      "longitude": 77.6041042,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "R.T. Nagar",
+      "nearest_event_id": "FKID000920",
+      "linked_event_ids": [
+        "FKID000920",
+        "FKID000921",
+        "FKID000922",
+        "FKID000163",
+        "FKID005253",
+        "FKID002656"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 60.9,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 61,
+        "queue_index": 68,
+        "vehicle_count_estimate": 60,
+        "people_count_estimate": 11,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 51,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 30,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 20,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 11,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-047",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0440346,
+      "longitude": 77.7482656,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "K.R. Pura",
+      "nearest_event_id": "FKID001357",
+      "linked_event_ids": [
+        "FKID001357",
+        "FKID002687",
+        "FKID002442",
+        "FKID002418",
+        "FKID004489",
+        "FKID004805"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 59.3,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 59,
+        "queue_index": 66,
+        "vehicle_count_estimate": 57,
+        "people_count_estimate": 8,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 83,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 28,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 19,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-052",
+      "name": "MysoreRd--MadhuPetrolBunkJunction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 12.9119929,
+      "longitude": 77.4853718,
+      "zone": "West Zone 1",
+      "corridor": "Mysore Road",
+      "police_station": "Kengeri",
+      "nearest_event_id": "FKID007100",
+      "linked_event_ids": [
+        "FKID007100",
+        "FKID006597",
+        "FKID007725",
+        "FKID004030",
+        "FKID005089",
+        "FKID004772"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 52.8,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 59,
+        "queue_index": 66,
+        "vehicle_count_estimate": 57,
+        "people_count_estimate": 6,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 28,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 19,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 6,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Mysore Road and MysoreRd--MadhuPetrolBunkJunction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-056",
+      "name": "BigBazaar(Whitefield)Junc Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 12.9878725,
+      "longitude": 77.732164,
+      "zone": "East Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Mahadevapura",
+      "nearest_event_id": "FKID006585",
+      "linked_event_ids": [
+        "FKID006585",
+        "FKID001808",
+        "FKID006374",
+        "FKID005670",
+        "FKID007476",
+        "FKID005665"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 58.5,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 58,
+        "queue_index": 66,
+        "vehicle_count_estimate": 56,
+        "people_count_estimate": 5,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Watch - simulated feed shows moderate movement pressure",
+        "confidence": 94,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 28,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 18,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 5,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and BigBazaar(Whitefield)Junc.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-055",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 12.9373997,
+      "longitude": 77.7458808,
+      "zone": "East Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Whitefield",
+      "nearest_event_id": "FKID004367",
+      "linked_event_ids": [
+        "FKID004367",
+        "FKID005081",
+        "FKID001766",
+        "FKID001583",
+        "FKID002447",
+        "FKID005244"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 58.5,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 57,
+        "queue_index": 65,
+        "vehicle_count_estimate": 54,
+        "people_count_estimate": 8,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Routine - simulated feed does not confirm severe buildup",
+        "confidence": 87,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 27,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 18,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 8,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-054",
+      "name": "HoodiJunction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 12.9955551,
+      "longitude": 77.7178932,
+      "zone": "East Zone 1",
+      "corridor": "Non-corridor",
+      "police_station": "Mahadevapura",
+      "nearest_event_id": "FKID007231",
+      "linked_event_ids": [
+        "FKID007231",
+        "FKID007273",
+        "FKID004186",
+        "FKID007523",
+        "FKID002534",
+        "FKID002535"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 55.9,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 54,
+        "queue_index": 62,
+        "vehicle_count_estimate": 56,
+        "people_count_estimate": 7,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Routine - simulated feed does not confirm severe buildup",
+        "confidence": 92,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 28,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 18,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and HoodiJunction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-045",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0809889,
+      "longitude": 77.5474383,
+      "zone": "Unmapped Zone",
+      "corridor": "Non-corridor",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID004425",
+      "linked_event_ids": [
+        "FKID004425",
+        "FKID001085",
+        "FKID000258",
+        "FKID003904",
+        "FKID004188",
+        "FKID004512"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 54.5,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 53,
+        "queue_index": 61,
+        "vehicle_count_estimate": 51,
+        "people_count_estimate": 7,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Routine - simulated feed does not confirm severe buildup",
+        "confidence": 81,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 25,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 17,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 1,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 7,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction.",
+        "Confirm barricade placement against the three-ring strategy."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-053",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0631843,
+      "longitude": 77.6342917,
+      "zone": "Unmapped Zone",
+      "corridor": "Hennur Main Road",
+      "police_station": "Hennuru",
+      "nearest_event_id": "FKID003031",
+      "linked_event_ids": [
+        "FKID003031",
+        "FKID005662",
+        "FKID005659",
+        "FKID005418",
+        "FKID005120",
+        "FKID004567"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 49.0,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 49,
+        "queue_index": 40,
+        "vehicle_count_estimate": 50,
+        "people_count_estimate": 5,
+        "average_speed_band": "Moderate",
+        "visual_confirmation": "Routine - simulated feed does not confirm severe buildup",
+        "confidence": 83,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 25,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 16,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 3,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 5,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Hennur Main Road and Unmapped Junction."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    },
+    {
+      "id": "CCTV-BLR-046",
+      "name": "Unmapped Junction Hotspot watch",
+      "camera_type": "Hotspot watch",
+      "status": "Live",
+      "latitude": 13.0954877,
+      "longitude": 77.5619872,
+      "zone": "North Zone 2",
+      "corridor": "Non-corridor",
+      "police_station": "Yelahanka",
+      "nearest_event_id": "FKID004738",
+      "linked_event_ids": [
+        "FKID004738",
+        "FKID004466",
+        "FKID003872",
+        "FKID004969",
+        "FKID001314",
+        "FKID004634"
+      ],
+      "risk_category": "Medium",
+      "traffic_impact_score": 50.3,
+      "coverage_radius_m": 550,
+      "feed_label": "Simulated live CCTV feed",
+      "prototype_source": "Generated from ASTraM event coordinates and DBSCAN hotspots; no external CCTV data used.",
+      "attention_level": "Routine",
+      "last_seen": "Live prototype stream",
+      "analytics": {
+        "density_score": 38,
+        "queue_index": 31,
+        "vehicle_count_estimate": 41,
+        "people_count_estimate": 13,
+        "average_speed_band": "Free flowing",
+        "visual_confirmation": "Routine - simulated feed does not confirm severe buildup",
+        "confidence": 90,
+        "detections": [
+          {
+            "label": "Car",
+            "count": 20,
+            "confidence": 0.91
+          },
+          {
+            "label": "Two wheeler",
+            "count": 13,
+            "confidence": 0.88
+          },
+          {
+            "label": "Bus",
+            "count": 2,
+            "confidence": 0.82
+          },
+          {
+            "label": "Pedestrian",
+            "count": 13,
+            "confidence": 0.84
+          }
+        ]
+      },
+      "operational_actions": [
+        "Use visual confirmation to validate the TIS recommendation before field escalation.",
+        "Focus operator review on Non-corridor and Unmapped Junction."
+      ],
+      "production_integration": [
+        "Replace simulated feed with authenticated Bengaluru CCTV/ASTraM video stream.",
+        "Run object detection on live frames for density, queue, violation, and safety tags.",
+        "Feed verified visual signals back into post-event learning after field validation."
+      ]
+    }
+  ],
+  "event_camera_index": {
+    "FKID006893": [
+      "CCTV-BLR-043",
+      "CCTV-BLR-001",
+      "CCTV-BLR-008",
+      "CCTV-BLR-006",
+      "CCTV-BLR-007",
+      "CCTV-BLR-017",
+      "CCTV-BLR-026",
+      "CCTV-BLR-005",
+      "CCTV-BLR-035",
+      "CCTV-BLR-004",
+      "CCTV-BLR-014",
+      "CCTV-BLR-025",
+      "CCTV-BLR-034",
+      "CCTV-BLR-003",
+      "CCTV-BLR-013",
+      "CCTV-BLR-015",
+      "CCTV-BLR-023",
+      "CCTV-BLR-002",
+      "CCTV-BLR-012",
+      "CCTV-BLR-022",
+      "CCTV-BLR-024",
+      "CCTV-BLR-011",
+      "CCTV-BLR-016",
+      "CCTV-BLR-010",
+      "CCTV-BLR-029",
+      "CCTV-BLR-031",
+      "CCTV-BLR-039",
+      "CCTV-BLR-009",
+      "CCTV-BLR-019",
+      "CCTV-BLR-028",
+      "CCTV-BLR-033",
+      "CCTV-BLR-038",
+      "CCTV-BLR-042",
+      "CCTV-BLR-018",
+      "CCTV-BLR-027",
+      "CCTV-BLR-032",
+      "CCTV-BLR-037",
+      "CCTV-BLR-041",
+      "CCTV-BLR-021",
+      "CCTV-BLR-040",
+      "CCTV-BLR-020",
+      "CCTV-BLR-030",
+      "CCTV-BLR-036"
+    ],
+    "FKID006647": [
+      "CCTV-BLR-043",
+      "CCTV-BLR-001",
+      "CCTV-BLR-008",
+      "CCTV-BLR-006",
+      "CCTV-BLR-007",
+      "CCTV-BLR-017",
+      "CCTV-BLR-026",
+      "CCTV-BLR-005",
+      "CCTV-BLR-035",
+      "CCTV-BLR-004",
+      "CCTV-BLR-014",
+      "CCTV-BLR-025",
+      "CCTV-BLR-034",
+      "CCTV-BLR-003",
+      "CCTV-BLR-013",
+      "CCTV-BLR-015",
+      "CCTV-BLR-023",
+      "CCTV-BLR-002",
+      "CCTV-BLR-012",
+      "CCTV-BLR-022",
+      "CCTV-BLR-024",
+      "CCTV-BLR-011",
+      "CCTV-BLR-016",
+      "CCTV-BLR-010",
+      "CCTV-BLR-029",
+      "CCTV-BLR-031",
+      "CCTV-BLR-039",
+      "CCTV-BLR-009",
+      "CCTV-BLR-019",
+      "CCTV-BLR-028",
+      "CCTV-BLR-033",
+      "CCTV-BLR-038",
+      "CCTV-BLR-042",
+      "CCTV-BLR-018",
+      "CCTV-BLR-027",
+      "CCTV-BLR-032",
+      "CCTV-BLR-037",
+      "CCTV-BLR-041",
+      "CCTV-BLR-021",
+      "CCTV-BLR-040",
+      "CCTV-BLR-020",
+      "CCTV-BLR-030",
+      "CCTV-BLR-036"
+    ],
+    "FKID006648": [
+      "CCTV-BLR-043",
+      "CCTV-BLR-001",
+      "CCTV-BLR-008",
+      "CCTV-BLR-006",
+      "CCTV-BLR-007",
+      "CCTV-BLR-017",
+      "CCTV-BLR-026",
+      "CCTV-BLR-005",
+      "CCTV-BLR-035",
+      "CCTV-BLR-004",
+      "CCTV-BLR-014",
+      "CCTV-BLR-025",
+      "CCTV-BLR-034",
+      "CCTV-BLR-003",
+      "CCTV-BLR-013",
+      "CCTV-BLR-015",
+      "CCTV-BLR-023",
+      "CCTV-BLR-002",
+      "CCTV-BLR-012",
+      "CCTV-BLR-022",
+      "CCTV-BLR-024",
+      "CCTV-BLR-011",
+      "CCTV-BLR-016",
+      "CCTV-BLR-010",
+      "CCTV-BLR-029",
+      "CCTV-BLR-031",
+      "CCTV-BLR-039",
+      "CCTV-BLR-009",
+      "CCTV-BLR-019",
+      "CCTV-BLR-028",
+      "CCTV-BLR-033",
+      "CCTV-BLR-038",
+      "CCTV-BLR-042",
+      "CCTV-BLR-018",
+      "CCTV-BLR-027",
+      "CCTV-BLR-032",
+      "CCTV-BLR-037",
+      "CCTV-BLR-041",
+      "CCTV-BLR-021",
+      "CCTV-BLR-040",
+      "CCTV-BLR-020",
+      "CCTV-BLR-030",
+      "CCTV-BLR-036"
+    ],
+    "FKID001670": [
+      "CCTV-BLR-043",
+      "CCTV-BLR-001",
+      "CCTV-BLR-008",
+      "CCTV-BLR-006",
+      "CCTV-BLR-007",
+      "CCTV-BLR-017",
+      "CCTV-BLR-026",
+      "CCTV-BLR-005",
+      "CCTV-BLR-035",
+      "CCTV-BLR-004",
+      "CCTV-BLR-014",
+      "CCTV-BLR-025",
+      "CCTV-BLR-034",
+      "CCTV-BLR-003",
+      "CCTV-BLR-013",
+      "CCTV-BLR-015",
+      "CCTV-BLR-023",
+      "CCTV-BLR-002",
+      "CCTV-BLR-012",
+      "CCTV-BLR-022",
+      "CCTV-BLR-024",
+      "CCTV-BLR-011",
+      "CCTV-BLR-016",
+      "CCTV-BLR-010",
+      "CCTV-BLR-029",
+      "CCTV-BLR-031",
+      "CCTV-BLR-039",
+      "CCTV-BLR-009",
+      "CCTV-BLR-019",
+      "CCTV-BLR-028",
+      "CCTV-BLR-033",
+      "CCTV-BLR-038",
+      "CCTV-BLR-042",
+      "CCTV-BLR-018",
+      "CCTV-BLR-027",
+      "CCTV-BLR-032",
+      "CCTV-BLR-037",
+      "CCTV-BLR-041",
+      "CCTV-BLR-021",
+      "CCTV-BLR-040",
+      "CCTV-BLR-020",
+      "CCTV-BLR-030",
+      "CCTV-BLR-036"
+    ],
+    "FKID007660": [
+      "CCTV-BLR-043",
+      "CCTV-BLR-001",
+      "CCTV-BLR-008",
+      "CCTV-BLR-006",
+      "CCTV-BLR-007",
+      "CCTV-BLR-017",
+      "CCTV-BLR-026",
+      "CCTV-BLR-005",
+      "CCTV-BLR-035",
+      "CCTV-BLR-004",
+      "CCTV-BLR-014",
+      "CCTV-BLR-025",
+      "CCTV-BLR-034",
+      "CCTV-BLR-003",
+      "CCTV-BLR-013",
+      "CCTV-BLR-015",
+      "CCTV-BLR-023",
+      "CCTV-BLR-002",
+      "CCTV-BLR-012",
+      "CCTV-BLR-022",
+      "CCTV-BLR-024",
+      "CCTV-BLR-011",
+      "CCTV-BLR-016",
+      "CCTV-BLR-010",
+      "CCTV-BLR-029",
+      "CCTV-BLR-031",
+      "CCTV-BLR-039",
+      "CCTV-BLR-009",
+      "CCTV-BLR-019",
+      "CCTV-BLR-028",
+      "CCTV-BLR-033",
+      "CCTV-BLR-038",
+      "CCTV-BLR-042",
+      "CCTV-BLR-018",
+      "CCTV-BLR-027",
+      "CCTV-BLR-032",
+      "CCTV-BLR-037",
+      "CCTV-BLR-041",
+      "CCTV-BLR-021",
+      "CCTV-BLR-040",
+      "CCTV-BLR-020",
+      "CCTV-BLR-030",
+      "CCTV-BLR-036"
+    ],
+    "FKID002486": [
+      "CCTV-BLR-043",
+      "CCTV-BLR-006"
+    ],
+    "FKID007729": [
+      "CCTV-BLR-008"
+    ],
+    "FKID004711": [
+      "CCTV-BLR-007"
+    ],
+    "FKID001135": [
+      "CCTV-BLR-017"
+    ],
+    "FKID000099": [
+      "CCTV-BLR-026"
+    ],
+    "FKID000427": [
+      "CCTV-BLR-035"
+    ],
+    "FKID002354": [
+      "CCTV-BLR-014"
+    ],
+    "FKID004771": [
+      "CCTV-BLR-025"
+    ],
+    "FKID006813": [
+      "CCTV-BLR-034"
+    ],
+    "FKID006030": [
+      "CCTV-BLR-013"
+    ],
+    "FKID007646": [
+      "CCTV-BLR-015"
+    ],
+    "FKID000827": [
+      "CCTV-BLR-023"
+    ],
+    "FKID002312": [
+      "CCTV-BLR-012"
+    ],
+    "FKID001734": [
+      "CCTV-BLR-022"
+    ],
+    "FKID001002": [
+      "CCTV-BLR-024"
+    ],
+    "FKID000898": [
+      "CCTV-BLR-011"
+    ],
+    "FKID007263": [
+      "CCTV-BLR-016"
+    ],
+    "FKID000894": [
+      "CCTV-BLR-010"
+    ],
+    "FKID002813": [
+      "CCTV-BLR-029"
+    ],
+    "FKID007681": [
+      "CCTV-BLR-031"
+    ],
+    "FKID004928": [
+      "CCTV-BLR-039"
+    ],
+    "FKID007189": [
+      "CCTV-BLR-009"
+    ],
+    "FKID005343": [
+      "CCTV-BLR-019"
+    ],
+    "FKID002776": [
+      "CCTV-BLR-028"
+    ],
+    "FKID007151": [
+      "CCTV-BLR-033"
+    ],
+    "FKID007636": [
+      "CCTV-BLR-038"
+    ],
+    "FKID006526": [
+      "CCTV-BLR-042"
+    ],
+    "FKID005432": [
+      "CCTV-BLR-018"
+    ],
+    "FKID002769": [
+      "CCTV-BLR-027"
+    ],
+    "FKID006315": [
+      "CCTV-BLR-032"
+    ],
+    "FKID007137": [
+      "CCTV-BLR-037"
+    ],
+    "FKID005902": [
+      "CCTV-BLR-041"
+    ],
+    "FKID006606": [
+      "CCTV-BLR-021"
+    ],
+    "FKID007180": [
+      "CCTV-BLR-040"
+    ],
+    "FKID006233": [
+      "CCTV-BLR-020"
+    ],
+    "FKID007237": [
+      "CCTV-BLR-030"
+    ],
+    "FKID004653": [
+      "CCTV-BLR-044"
+    ],
+    "FKID005111": [
+      "CCTV-BLR-044"
+    ],
+    "FKID005091": [
+      "CCTV-BLR-044"
+    ],
+    "FKID005652": [
+      "CCTV-BLR-044"
+    ],
+    "FKID004823": [
+      "CCTV-BLR-044"
+    ],
+    "FKID004947": [
+      "CCTV-BLR-044"
+    ],
+    "FKID006314": [
+      "CCTV-BLR-036"
+    ],
+    "FKID004337": [
+      "CCTV-BLR-049"
+    ],
+    "FKID005434": [
+      "CCTV-BLR-049"
+    ],
+    "FKID004767": [
+      "CCTV-BLR-049"
+    ],
+    "FKID005262": [
+      "CCTV-BLR-049"
+    ],
+    "FKID002059": [
+      "CCTV-BLR-049"
+    ],
+    "FKID004658": [
+      "CCTV-BLR-049"
+    ],
+    "FKID006631": [
+      "CCTV-BLR-050"
+    ],
+    "FKID000044": [
+      "CCTV-BLR-050"
+    ],
+    "FKID006440": [
+      "CCTV-BLR-050"
+    ],
+    "FKID000759": [
+      "CCTV-BLR-050"
+    ],
+    "FKID002506": [
+      "CCTV-BLR-050"
+    ],
+    "FKID000064": [
+      "CCTV-BLR-050"
+    ],
+    "FKID002008": [
+      "CCTV-BLR-051"
+    ],
+    "FKID001970": [
+      "CCTV-BLR-051"
+    ],
+    "FKID002057": [
+      "CCTV-BLR-051"
+    ],
+    "FKID002015": [
+      "CCTV-BLR-051"
+    ],
+    "FKID005555": [
+      "CCTV-BLR-051"
+    ],
+    "FKID005471": [
+      "CCTV-BLR-051"
+    ],
+    "FKID000920": [
+      "CCTV-BLR-048"
+    ],
+    "FKID000921": [
+      "CCTV-BLR-048"
+    ],
+    "FKID000922": [
+      "CCTV-BLR-048"
+    ],
+    "FKID000163": [
+      "CCTV-BLR-048"
+    ],
+    "FKID005253": [
+      "CCTV-BLR-048"
+    ],
+    "FKID002656": [
+      "CCTV-BLR-048"
+    ],
+    "FKID001357": [
+      "CCTV-BLR-047"
+    ],
+    "FKID002687": [
+      "CCTV-BLR-047"
+    ],
+    "FKID002442": [
+      "CCTV-BLR-047"
+    ],
+    "FKID002418": [
+      "CCTV-BLR-047"
+    ],
+    "FKID004489": [
+      "CCTV-BLR-047"
+    ],
+    "FKID004805": [
+      "CCTV-BLR-047"
+    ],
+    "FKID007100": [
+      "CCTV-BLR-052"
+    ],
+    "FKID006597": [
+      "CCTV-BLR-052"
+    ],
+    "FKID007725": [
+      "CCTV-BLR-052"
+    ],
+    "FKID004030": [
+      "CCTV-BLR-052"
+    ],
+    "FKID005089": [
+      "CCTV-BLR-052"
+    ],
+    "FKID004772": [
+      "CCTV-BLR-052"
+    ],
+    "FKID006585": [
+      "CCTV-BLR-056"
+    ],
+    "FKID001808": [
+      "CCTV-BLR-056"
+    ],
+    "FKID006374": [
+      "CCTV-BLR-056"
+    ],
+    "FKID005670": [
+      "CCTV-BLR-056"
+    ],
+    "FKID007476": [
+      "CCTV-BLR-056"
+    ],
+    "FKID005665": [
+      "CCTV-BLR-056"
+    ],
+    "FKID004367": [
+      "CCTV-BLR-055"
+    ],
+    "FKID005081": [
+      "CCTV-BLR-055"
+    ],
+    "FKID001766": [
+      "CCTV-BLR-055"
+    ],
+    "FKID001583": [
+      "CCTV-BLR-055"
+    ],
+    "FKID002447": [
+      "CCTV-BLR-055"
+    ],
+    "FKID005244": [
+      "CCTV-BLR-055"
+    ],
+    "FKID007231": [
+      "CCTV-BLR-054"
+    ],
+    "FKID007273": [
+      "CCTV-BLR-054"
+    ],
+    "FKID004186": [
+      "CCTV-BLR-054"
+    ],
+    "FKID007523": [
+      "CCTV-BLR-054"
+    ],
+    "FKID002534": [
+      "CCTV-BLR-054"
+    ],
+    "FKID002535": [
+      "CCTV-BLR-054"
+    ],
+    "FKID004425": [
+      "CCTV-BLR-045"
+    ],
+    "FKID001085": [
+      "CCTV-BLR-045"
+    ],
+    "FKID000258": [
+      "CCTV-BLR-045"
+    ],
+    "FKID003904": [
+      "CCTV-BLR-045"
+    ],
+    "FKID004188": [
+      "CCTV-BLR-045"
+    ],
+    "FKID004512": [
+      "CCTV-BLR-045"
+    ],
+    "FKID003031": [
+      "CCTV-BLR-053"
+    ],
+    "FKID005662": [
+      "CCTV-BLR-053"
+    ],
+    "FKID005659": [
+      "CCTV-BLR-053"
+    ],
+    "FKID005418": [
+      "CCTV-BLR-053"
+    ],
+    "FKID005120": [
+      "CCTV-BLR-053"
+    ],
+    "FKID004567": [
+      "CCTV-BLR-053"
+    ],
+    "FKID004738": [
+      "CCTV-BLR-046"
+    ],
+    "FKID004466": [
+      "CCTV-BLR-046"
+    ],
+    "FKID003872": [
+      "CCTV-BLR-046"
+    ],
+    "FKID004969": [
+      "CCTV-BLR-046"
+    ],
+    "FKID001314": [
+      "CCTV-BLR-046"
+    ],
+    "FKID004634": [
+      "CCTV-BLR-046"
+    ]
+  }
+}

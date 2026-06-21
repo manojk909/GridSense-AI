@@ -8,3 +8,4 @@ __pycache__/
 .env*.local
 public/smoke-*.png
 public/*-debug.png
+public/cctv-demo-screenshot.png

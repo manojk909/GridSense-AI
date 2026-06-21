@@ -16,7 +16,8 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  Users
+  Users,
+  Video
 } from "lucide-react";
 import {
   Area,
@@ -35,7 +36,9 @@ import {
   YAxis
 } from "recharts";
 import { CityMap } from "@/components/city-map";
+import { CctvCommandCenter } from "@/components/cctv-command-center";
 import type {
+  CctvPayload,
   CopilotResponse,
   HotspotsPayload,
   RiskCategory,
@@ -53,6 +56,7 @@ type EventsPayload = {
 type ViewId =
   | "executive"
   | "map"
+  | "cctv"
   | "risk"
   | "hotspots"
   | "resources"
@@ -63,6 +67,7 @@ type ViewId =
 const VIEWS: Array<{ id: ViewId; label: string; icon: typeof Activity }> = [
   { id: "executive", label: "Executive", icon: Gauge },
   { id: "map", label: "City Map", icon: MapIcon },
+  { id: "cctv", label: "CCTV", icon: Video },
   { id: "risk", label: "Risk Engine", icon: BarChart3 },
   { id: "hotspots", label: "Hotspots", icon: Layers },
   { id: "resources", label: "Resources", icon: Users },
@@ -245,10 +250,12 @@ export function OperationsDashboard() {
   const [summary, setSummary] = useState<SummaryPayload | null>(null);
   const [events, setEvents] = useState<RiskEvent[]>([]);
   const [hotspots, setHotspots] = useState<HotspotsPayload | null>(null);
+  const [cctv, setCctv] = useState<CctvPayload | null>(null);
   const [riskFilter, setRiskFilter] = useState<string>("all");
   const [zoneFilter, setZoneFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [selectedEventId, setSelectedEventId] = useState<string>("");
+  const [selectedCameraId, setSelectedCameraId] = useState<string>("");
   const [simDuration, setSimDuration] = useState(2);
   const [simPriority, setSimPriority] = useState("High");
   const [simClosure, setSimClosure] = useState(false);
@@ -291,6 +298,19 @@ export function OperationsDashboard() {
     setSimCause(selectedEvent.event_cause);
     setSimulationResult(null);
   }, [selectedEvent?.id]);
+
+  useEffect(() => {
+    if (!selectedEventId) {
+      return;
+    }
+    async function loadCctv() {
+      const response = await fetch(`/api/cctv?eventId=${encodeURIComponent(selectedEventId)}`);
+      const nextCctv = (await response.json()) as CctvPayload;
+      setCctv(nextCctv);
+      setSelectedCameraId(nextCctv.cameras[0]?.id || nextCctv.camera_wall[0]?.id || "");
+    }
+    loadCctv().catch(() => setCctv(null));
+  }, [selectedEventId]);
 
   const zones = useMemo(() => ["all", ...(summary?.top_zones.map((zone) => zone.name) || [])], [summary]);
   const causes = useMemo(() => ["vehicle_breakdown", "construction", "accident", "water_logging", "public_event", "procession", "vip_movement", "protest", "pot_holes", "others"], []);
@@ -371,7 +391,7 @@ export function OperationsDashboard() {
               <p className="max-w-xl leading-5">{summary.honesty_notice}</p>
             </div>
           </div>
-          <nav className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
+          <nav className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-9">
             {VIEWS.map((view) => {
               const Icon = view.icon;
               const active = activeView === view.id;
@@ -393,7 +413,7 @@ export function OperationsDashboard() {
           </nav>
         </header>
 
-        <section className="mb-5 grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-7">
+        <section className="mb-5 grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-8">
           <MetricCard label="Total Events" value={compactNumber(metrics.total_events)} tone="text-ops-cyan" icon={Activity} />
           <MetricCard label="Road Closures" value={compactNumber(metrics.road_closures)} tone="text-ops-amber" icon={Route} />
           <MetricCard label="High Risk" value={compactNumber(metrics.high_risk_events)} tone="text-orange-300" icon={AlertTriangle} />
@@ -401,6 +421,7 @@ export function OperationsDashboard() {
           <MetricCard label="Average TIS" value={metrics.average_tis} tone="text-ops-cyan" icon={Gauge} />
           <MetricCard label="Congestion Pressure" value={metrics.average_congestion_pressure} tone="text-ops-amber" icon={BarChart3} />
           <MetricCard label="Forecast Confidence" value={`${metrics.average_forecast_confidence}%`} tone="text-ops-green" icon={ShieldCheck} />
+          <MetricCard label="CCTV Watch" value={`${metrics.cctv_attention_feeds}/${metrics.cctv_cameras}`} tone="text-ops-cyan" icon={Video} />
         </section>
 
         {activeView === "executive" ? (
@@ -502,7 +523,16 @@ export function OperationsDashboard() {
                 </div>
               }
             >
-              <CityMap events={mapEvents} clusters={hotspots.clusters} heatmapPoints={hotspots.heatmap_points} mode="events" />
+              <CityMap
+                events={mapEvents}
+                clusters={hotspots.clusters}
+                heatmapPoints={hotspots.heatmap_points}
+                mode="events"
+                onEventSelect={(eventId) => {
+                  setSelectedEventId(eventId);
+                  setActiveView("cctv");
+                }}
+              />
             </Panel>
             <Panel title="Map Event Feed" kicker={`${filteredEvents.length} matching records`}>
               <label className="mb-4 flex h-10 items-center gap-2 rounded border border-ops-line bg-slate-950 px-3 text-sm text-ops-muted">
@@ -516,9 +546,8 @@ export function OperationsDashboard() {
               </label>
               <div className="space-y-3">
                 {filteredEvents.slice(0, 8).map((event) => (
-                  <button
+                  <div
                     key={event.id}
-                    onClick={() => setSelectedEventId(event.id)}
                     className="w-full rounded border border-ops-line bg-slate-950 p-3 text-left hover:border-ops-cyan"
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -526,12 +555,35 @@ export function OperationsDashboard() {
                       <RiskBadge risk={event.risk_category} />
                     </div>
                     <div className="mt-2 text-xs text-ops-muted">{labelize(event.event_cause)} - {event.corridor}</div>
-                    <div className="mt-2 text-sm text-ops-cyan">TIS {event.traffic_impact_score}</div>
-                  </button>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <div className="text-sm text-ops-cyan">TIS {event.traffic_impact_score}</div>
+                      <button
+                        onClick={() => {
+                          setSelectedEventId(event.id);
+                          setActiveView("cctv");
+                        }}
+                        className="rounded border border-ops-cyan/60 px-3 py-1 text-xs font-semibold text-ops-cyan hover:bg-ops-cyan/10"
+                      >
+                        Open CCTV
+                      </button>
+                    </div>
+                  </div>
                 ))}
               </div>
             </Panel>
           </div>
+        ) : null}
+
+        {activeView === "cctv" ? (
+          <CctvCommandCenter
+            cctv={cctv}
+            events={filteredEvents.length ? filteredEvents : events}
+            selectedEvent={displayEvent}
+            selectedEventId={selectedEventId}
+            selectedCameraId={selectedCameraId}
+            onSelectEvent={setSelectedEventId}
+            onSelectCamera={setSelectedCameraId}
+          />
         ) : null}
 
         {activeView === "risk" ? (
@@ -644,6 +696,17 @@ export function OperationsDashboard() {
                     </div>
                     <p className="text-sm leading-5 text-ops-muted sm:col-span-3">{displayEvent.impact_forecast.impact_class}. {displayEvent.impact_forecast.disclaimer}</p>
                   </div>
+                  {cctv?.cameras[0] ? (
+                    <div className="rounded border border-ops-line bg-slate-950 p-4">
+                      <div className="flex items-center gap-2 text-ops-cyan"><Video size={17} /> CCTV visual confirmation</div>
+                      <p className="mt-2 text-sm leading-6 text-ops-muted">{cctv.cameras[0].analytics.visual_confirmation}</p>
+                      <div className="mt-3 grid gap-2 text-xs text-ops-muted sm:grid-cols-3">
+                        <div className="rounded border border-ops-line p-2">Camera <span className="text-ops-cyan">{cctv.cameras[0].id}</span></div>
+                        <div className="rounded border border-ops-line p-2">Density <span className="text-ops-cyan">{cctv.cameras[0].analytics.density_score}/100</span></div>
+                        <div className="rounded border border-ops-line p-2">Queue <span className="text-ops-cyan">{cctv.cameras[0].analytics.queue_index}/100</span></div>
+                      </div>
+                    </div>
+                  ) : null}
                   <div className="rounded border border-ops-line bg-slate-950 p-4">
                     <div className="flex items-center gap-2 text-ops-cyan"><MapPin size={17} /> {displayEvent.id}</div>
                     <div className="mt-2 text-sm leading-6 text-ops-muted">{displayEvent.address}</div>

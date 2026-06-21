@@ -93,6 +93,64 @@ export type PostEventLearning = {
   priority_for_review: boolean;
 };
 
+export type CctvDetection = {
+  label: string;
+  count: number;
+  confidence: number;
+};
+
+export type CctvAnalytics = {
+  density_score: number;
+  queue_index: number;
+  vehicle_count_estimate: number;
+  people_count_estimate: number;
+  average_speed_band: string;
+  visual_confirmation: string;
+  confidence: number;
+  detections: CctvDetection[];
+};
+
+export type CctvCamera = {
+  id: string;
+  name: string;
+  camera_type: string;
+  status: "Live" | "Degraded" | string;
+  latitude: number;
+  longitude: number;
+  zone: string;
+  corridor: string;
+  police_station: string;
+  nearest_event_id: string;
+  linked_event_ids: string[];
+  risk_category: RiskCategory;
+  traffic_impact_score: number;
+  coverage_radius_m: number;
+  feed_label: string;
+  prototype_source: string;
+  attention_level: "Immediate" | "Watch" | "Routine" | string;
+  last_seen: string;
+  analytics: CctvAnalytics;
+  operational_actions: string[];
+  production_integration: string[];
+};
+
+export type CctvPayload = {
+  generated_at: string;
+  prototype_notice: string;
+  integration_note: string;
+  coverage_summary: {
+    total_cameras: number;
+    live_cameras: number;
+    attention_needed: number;
+    visual_confirmations: number;
+    average_density_score: number;
+  };
+  camera_wall: CctvCamera[];
+  cameras: CctvCamera[];
+  event_camera_index: Record<string, string[]>;
+  selected_event?: RiskEvent | null;
+};
+
 export type EventRecord = {
   id: string;
   event_type: string;
@@ -162,6 +220,9 @@ export type SummaryMetric = {
   average_forecast_confidence: number;
   events_with_diversion_candidates: number;
   post_event_review_queue: number;
+  cctv_cameras: number;
+  cctv_attention_feeds: number;
+  visual_confirmation_feeds: number;
   planned_events: number;
   unplanned_events: number;
 };

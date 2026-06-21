@@ -1,5 +1,5 @@
 import { readProcessedJson } from "@/lib/data";
-import type { HotspotCluster, RiskEvent, SummaryPayload } from "@/lib/types";
+import type { CctvCamera, HotspotCluster, RiskEvent, SummaryPayload } from "@/lib/types";
 
 type CopilotCorpus = {
   summary: SummaryPayload;
@@ -7,6 +7,17 @@ type CopilotCorpus = {
   hotspots: HotspotCluster[];
   corridor_hotspots: Array<{ name: string; count: number; average_tis: number }>;
   zone_hotspots: Array<{ name: string; count: number; average_tis: number }>;
+  cctv?: {
+    coverage_summary: {
+      total_cameras: number;
+      live_cameras: number;
+      attention_needed: number;
+      visual_confirmations: number;
+      average_density_score: number;
+    };
+    prototype_notice: string;
+    top_cameras: CctvCamera[];
+  };
 };
 
 function list(items: string[]) {
@@ -21,7 +32,16 @@ export async function POST(request: Request) {
   let answer = "";
   let supporting_facts: string[] = [];
 
-  if (question.includes("zone")) {
+  if (question.includes("cctv") || question.includes("camera") || question.includes("footage") || question.includes("visual")) {
+    const cctv = corpus.cctv;
+    const cameras = cctv?.top_cameras.slice(0, 3) || [];
+    answer = cctv
+      ? `The CCTV Command Center is a prototype visual operations layer with ${cctv.coverage_summary.total_cameras} generated camera feeds, ${cctv.coverage_summary.live_cameras} live-status feeds, and ${cctv.coverage_summary.attention_needed} feeds requiring watch or immediate attention. It links simulated camera analytics to ASTraM event risk, so operators can open an event and see nearby visual confirmation, density, queue, and detection overlays.`
+      : "CCTV data is not available in the current processed corpus.";
+    supporting_facts = cameras.length
+      ? cameras.map((camera) => `${camera.id}: ${camera.attention_level}, density ${camera.analytics.density_score}, ${camera.analytics.visual_confirmation}`)
+      : [cctv?.prototype_notice || "Prototype feeds are simulated and require authorized live CCTV integration in production."];
+  } else if (question.includes("zone")) {
     const zones = corpus.zone_hotspots.slice(0, 5);
     answer = `The highest attention zones by average TIS are ${list(zones.map((item) => `${item.name} (${item.average_tis})`))}. Prioritize the top zones for command-room monitoring and reserve deployment.`;
     supporting_facts = zones.map((item) => `${item.name}: ${item.count} events, average TIS ${item.average_tis}`);
