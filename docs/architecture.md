@@ -1,6 +1,6 @@
-# GridSense AI Architecture
+# Traffic Operations Copilot Architecture
 
-GridSense AI is a local, dataset-bound Traffic Operations Command Center. It uses the instructor-provided ASTraM event dataset as the only analytics and training source, then exposes the processed intelligence through a Next.js dashboard and API routes.
+AI-powered Traffic Operations Copilot is a local, dataset-bound Traffic Operations Command Center. It uses the instructor-provided ASTraM event dataset as the only analytics and training source, then exposes the processed intelligence through a Next.js dashboard and API routes.
 
 ## System Architecture
 
