@@ -1,98 +1,151 @@
-# GridSense AI
+# Traffic Operations Copilot
+AI-powered Traffic Operations Copilot for Bengaluru traffic event management, built for Flipkart Gridlock 2.0.
 
-AI-powered Traffic Operations Copilot for Bengaluru Traffic Police, built for Flipkart Gridlock 2.0.
+Traffic Operations Copilot converts the instructor-provided ASTraM anonymized event dataset into a decision-support command center for traffic impact assessment, resource planning, barricading, diversion advisories, CCTV validation, intervention simulation, and offline copilot answers.
 
-GridSense AI turns the instructor-provided ASTraM event dataset into an operations dashboard for event impact scoring, hotspot discovery, CCTV visual operations, manpower planning, barricading advisories, scenario simulation, and offline traffic-copilot answers.
+## Problem Statement
 
-## What This Prototype Does
+Political rallies, festivals, construction activity, sports events, VIP movement, accidents, and sudden public gatherings can disrupt localized road networks. Traffic teams often need to decide manpower, barricading, and diversion plans before the impact is fully visible.
 
-- Computes a proprietary **Traffic Impact Score (TIS)** from ASTraM event records.
-- Adds a **congestion pressure index** and estimated operational impact window.
-- Models **attendance pressure** from event type, closure flag, planned/unplanned status, and hotspots.
-- Trains a **CatBoost surrogate model** to learn the TIS target from event features.
-- Benchmarks CatBoost against Random Forest, Extra Trees, XGBoost, and LightGBM.
-- Detects spatial hotspots with DBSCAN.
-- Recommends officers, reserve pool, shift blocks, barricades, patrol units, and response priority.
-- Generates three-ring barricading strategies with field-validatable control points.
-- Provides dataset-only diversion plans with lower-risk corridor ranking and expected risk reduction.
-- Adds a **CCTV Command Center** with event-linked simulated live feeds, object-detection overlays, density scoring, queue indicators, and operator actions.
-- Defines a post-event learning loop for future recalibration.
-- Renders a Mapbox-based Bengaluru operations map with heatmap and event layers.
-- Includes an offline copilot that answers from processed local dataset insights.
-
-## Data Boundary
-
-This project uses only the provided ASTraM anonymized event dataset.
-
-The dataset does **not** include measured congestion labels, vehicle counts, travel time, or delay duration. Therefore, GridSense AI does not claim to predict measured congestion. It predicts an operational traffic-impact risk score.
-
-Mapbox is used only for map rendering. The CCTV module uses simulated prototype feeds generated from ASTraM event coordinates and DBSCAN hotspots; it does not use external CCTV footage or external training data.
-
-## Improvement Areas Addressed
-
-| Area | Earlier Gap | Current Upgrade |
-|---|---:|---|
-| Traffic Impact Forecast | 60% | TIS + congestion pressure + impact window + forecast confidence |
-| Manpower Recommendation | 30% | Dynamic allocation score, reserve officers, and shift blocks |
-| Barricading Recommendation | 20% | Three-ring barricade strategy and generated control points |
-| Diversion Planning | 10% | Same-zone lower-risk corridor ranking and risk-reduction score |
-| Event Intelligence | 50% | Attendance pressure, CCTV visual verification, post-event learning, model benchmarks, and intervention plan |
-| CCTV Visual Operations | 0% | Prototype camera wall, event-linked feeds, detection overlays, and production integration path |
-
-The operational flow is:
+Traffic Operations Copilot answers the operational question:
 
 ```text
-Historical Events
--> Traffic Impact Assessment
--> CCTV Visual Verification
--> Attendance Pressure Modeling
--> Dynamic Resource Allocation
--> Barricade Strategy
--> Dataset-only Diversion Planning
--> Intervention Simulator
--> Post-event Learning Design
+What should traffic police do right now?
 ```
 
-## Model Status
+## Key Features
 
-The model is trained as a **surrogate model for Traffic Impact Score**, not as a real congestion predictor.
+- Traffic Impact Score (TIS) for event-level operational risk.
+- Attendance-aware planning for event scale and field presence.
+- Dynamic officers, reserve, patrol, and barricade recommendations.
+- Dataset-only diversion planning with lower-risk corridor ranking.
+- Intervention comparison for no action, diversion only, diversion plus barricades, and full intervention.
+- Operations map with event, hotspot, and CCTV context.
+- CCTV validation prototype with simulated live feeds and detection overlays.
+- Explainable AI sections for risk, manpower, barricades, diversion, and CCTV verification.
+- Offline AI Copilot over processed ASTraM insights.
+- Post-event learning design for future recalibration.
 
-Current trained model:
+## Architecture
 
-| Model | Role | R2 | MAE | RMSE |
-|---|---:|---:|---:|---:|
-| CatBoostRegressor | Primary TIS surrogate | 0.9921 | 0.3726 | 0.5958 |
-| RandomForestRegressor | Benchmark | 0.9512 | 1.0803 | 1.4806 |
-| ExtraTreesRegressor | Benchmark | 0.9515 | 1.0948 | 1.4762 |
-| XGBRegressor | Benchmark | 0.9802 | 0.7080 | 0.9434 |
-| LGBMRegressor | Benchmark | 0.9824 | 0.6104 | 0.8906 |
+```mermaid
+flowchart LR
+  A["ASTraM event dataset"] --> B["Python preprocessing"]
+  B --> C["Feature engineering"]
+  C --> D["Traffic Impact Score engine"]
+  D --> E["Resource planner"]
+  D --> F["Barricade planner"]
+  D --> G["Diversion engine"]
+  E --> H["Intervention simulator"]
+  F --> H
+  G --> H
+  H --> I["Next.js API routes"]
+  I --> J["Traffic Operations Copilot UI"]
+  C --> K["DBSCAN hotspot engine"]
+  K --> J
+  C --> L["Prototype CCTV layer"]
+  L --> J
+```
 
-Model artifacts:
+More diagrams are in [`docs/architecture.md`](docs/architecture.md).
 
-- `models/tis_surrogate_model.pkl`
-- `models/catboost_tis_surrogate.cbm`
-- `models/model_card.json`
-- `data/processed/model_metrics.json`
-- `data/processed/model_predictions.json`
-- `data/processed/model_feature_importance.json`
+## Workflow
+
+```mermaid
+flowchart TD
+  A["Event"] --> B["Impact Assessment"]
+  B --> C["Resource Planning"]
+  C --> D["Barricade Planning"]
+  D --> E["Diversion Planning"]
+  E --> F["Intervention Comparison"]
+  F --> G["Recommended Response Plan"]
+  G --> H["Post-event Learning"]
+```
 
 ## Tech Stack
 
-- Next.js
+- Next.js App Router
 - TypeScript
 - Tailwind CSS
+- Framer Motion
 - Mapbox GL
 - Recharts
-- Python
-- CatBoost
-- Scikit-learn
-- XGBoost
-- LightGBM
-- SHAP
+- Python data pipeline
+- CatBoost surrogate model
+- Scikit-learn, XGBoost, LightGBM benchmarks
+
+## Data Boundary
+
+This project uses only the provided ASTraM anonymized event dataset for analytics, scoring, recommendations, clustering, and model training.
+
+Important honesty constraints:
+
+- No external dataset is used for training or analytics.
+- The dataset has no measured congestion labels, travel time, vehicle counts, or delay duration.
+- TIS is an operational risk score, not a measured congestion prediction.
+- Mapbox is used only for basemap rendering.
+- CCTV feeds are simulated for prototype demonstration; production requires authorized live CCTV streams.
+
+## Screenshots
+
+### Command Center
+
+![Command Center](docs/screenshots/command-center.png)
+
+### Operations Map And CCTV Validation
+
+![Operations Map and CCTV Validation](docs/screenshots/operations-map-cctv.png)
+
+Recommended additional captures for submission:
+
+| Screen | What To Capture |
+|---|---|
+| Simulation | Scenario controls and recalculated TIS output |
+| AI Copilot | CCTV/resource/risk question and grounded answer |
+
+## Simulator Walkthrough
+
+1. Open **Simulation**.
+2. Choose a high-risk event.
+3. Change event cause, priority, duration, or road-closure status.
+4. Click **Recalculate TIS**.
+5. Explain how TIS and recommendations change without altering backend scoring rules.
+
+## Operations Map
+
+The map links events, hotspots, and CCTV validation:
+
+1. Open **Operations Map**.
+2. Click an event marker or **Open live CCTV** in the event feed.
+3. The interface scrolls to **Live CCTV Verification**.
+4. Review the camera feed, density, queue, detections, and operator actions.
+
+## AI Copilot
+
+The copilot is offline and uses local processed insights. Example prompts:
+
+- Show CCTV camera status and visual confirmation.
+- Which zones need attention?
+- Which corridor has the most disruptions?
+- What resources are needed first?
+- Why is the highest event risky?
+
+## Demo Flow
+
+Recommended 3-minute judging flow:
+
+1. **Command Center** - Show the recommended response plan first.
+2. **Risk Gauge** - Explain TIS and severity.
+3. **CCTV Validation** - Show simulated feed as visual confirmation layer.
+4. **Operations Map** - Click an event and jump to live CCTV.
+5. **Simulation** - Modify road closure or duration and recalculate.
+6. **AI Copilot** - Ask for CCTV or resource summary.
+
+Detailed scenarios are in [`docs/demo-flow.md`](docs/demo-flow.md).
 
 ## Local Setup
 
-Install frontend dependencies:
+Install dependencies:
 
 ```bash
 npm install
@@ -104,7 +157,21 @@ Create `.env.local`:
 NEXT_PUBLIC_MAPBOX_TOKEN=your_mapbox_token
 ```
 
-Run the app:
+Generate data artifacts:
+
+```bash
+npm run process:data
+npm run verify:data
+```
+
+Train/verify the surrogate model:
+
+```bash
+npm run train:model
+npm run verify:model
+```
+
+Run locally:
 
 ```bash
 npm run dev
@@ -116,65 +183,22 @@ Open:
 http://127.0.0.1:3000
 ```
 
-## Data Processing
+## Deployment
 
-The raw CSV is expected at:
+1. Push the repository to GitHub.
+2. Import into Vercel or another Next.js hosting provider.
+3. Set `NEXT_PUBLIC_MAPBOX_TOKEN`.
+4. Ensure `data/processed` artifacts are present.
+5. Build command: `npm run build`.
+6. Start command: `npm run start` if using a Node host.
 
-```text
-data/raw/astram_events.csv
-```
+## Future Scope
 
-Generate processed dashboard artifacts:
-
-```bash
-npm run process:data
-npm run verify:data
-```
-
-## Model Training
-
-Create and activate a Python virtual environment, then install ML dependencies:
-
-```bash
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Train and verify the surrogate model:
-
-```bash
-npm run train:model
-npm run verify:model
-```
-
-## Production Build
-
-```bash
-npm run build
-npm run start
-```
-
-For Windows local preview after build:
-
-```bash
-scripts\run-prod.cmd
-```
-
-## API Routes
-
-- `GET /api/summary`
-- `GET /api/events`
-- `GET /api/hotspots`
-- `GET /api/cctv`
-- `POST /api/simulate`
-- `POST /api/copilot`
-
-## Notes For Deployment
-
-- Set `NEXT_PUBLIC_MAPBOX_TOKEN` in the hosting provider.
-- Do not commit `.env.local`.
-- The app reads generated JSON files from `data/processed`.
-- The current version is a demo app using Next.js API routes, not FastAPI/PostgreSQL.
+- Authorized live CCTV/ASTraM video integration.
+- Real measured congestion, travel-time, and volume labels.
+- Field feedback capture for post-event learning.
+- Role-based command center views.
+- Integration with official dispatch and incident-management systems.
 
 ## License
 

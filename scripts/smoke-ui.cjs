@@ -13,10 +13,17 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   const failedResponses = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  const isAllowedMapboxSandboxError = (text) =>
+    text.includes("api.mapbox.com/styles") || text.includes("ERR_NETWORK_ACCESS_DENIED");
+  page.on("pageerror", (error) => {
+    if (!isAllowedMapboxSandboxError(error.message)) {
+      errors.push(error.message);
+    }
+  });
   page.on("console", (message) => {
-    if (message.type() === "error") {
-      errors.push(message.text());
+    const text = message.text();
+    if (message.type() === "error" && !isAllowedMapboxSandboxError(text)) {
+      errors.push(text);
     }
   });
   page.on("response", (response) => {
@@ -28,26 +35,24 @@ async function main() {
   await page.goto("http://127.0.0.1:3000", { waitUntil: "networkidle", timeout: 60000 });
   const title = await page.locator("h1").innerText();
   const initialText = await page.locator("body").innerText({ timeout: 10000 });
-  const hasImplementationLift = initialText.includes("Implementation Lift");
+  const hasRecommendedPlan = initialText.includes("Recommended Response Plan");
+  const hasRiskGauge = initialText.includes("TIS") && initialText.includes("EXPECTED IMPROVEMENT");
+  const footerWorked = (await page.getByText("Government Operations Prototype").count()) > 0;
 
-  await page.getByRole("button", { name: "City Map" }).click();
+  await page.getByRole("button", { name: "Operations Map" }).click();
   await page.waitForTimeout(3000);
   const mapCanvas = await page.locator("canvas").count();
-
-  await page.getByRole("button", { name: "CCTV", exact: true }).click();
-  await page.waitForTimeout(1500);
-  const cctvText = await page.locator("body").innerText();
-
-  await page.getByRole("button", { name: "Resources" }).click();
+  await page.getByText("Open live CCTV").first().click();
   await page.waitForTimeout(1000);
-  const resourceText = await page.locator("body").innerText();
+  const mapText = await page.locator("body").innerText();
+  const mapTextUpper = mapText.toUpperCase();
 
-  await page.getByRole("button", { name: "Simulator" }).click();
+  await page.getByRole("button", { name: "Simulation", exact: true }).click();
   await page.getByRole("button", { name: "Recalculate TIS" }).click();
   await page.waitForTimeout(1000);
   const simulatorText = await page.locator("body").innerText();
 
-  await page.getByRole("button", { name: "Copilot" }).click();
+  await page.getByRole("button", { name: "AI Copilot" }).click();
   await page.locator("textarea").fill("Show CCTV camera status and visual confirmation.");
   await page.getByRole("button", { name: "Ask Copilot" }).click();
   await page.waitForTimeout(1000);
@@ -65,14 +70,15 @@ async function main() {
     JSON.stringify(
       {
         title,
-        hasGridSense: initialText.includes("GridSense AI"),
+        hasProductTitle: initialText.includes("Traffic Operations Copilot"),
         hasNotice: initialText.includes("operational traffic impact risk"),
-        hasImplementationLift,
+        hasRecommendedPlan,
+        hasRiskGauge,
         mapCanvas,
-        cctvWorked: cctvText.includes("CCTV Command Center") && cctvText.includes("Simulated live CCTV feed"),
+        cctvWorked: mapTextUpper.includes("LIVE CCTV VERIFICATION") && mapText.includes("CCTV Command Center") && mapText.includes("Simulated live CCTV feed"),
+        footerWorked,
         mobileNoPageOverflow,
-        resourcePlannerWorked: resourceText.includes("Dynamic Resource Planner") && resourceText.includes("PLAN QUALITY"),
-        simulatorWorked: simulatorText.includes("Scenario TIS") || simulatorText.includes("Baseline TIS"),
+        simulatorWorked: simulatorText.includes("SCENARIO TIS") || simulatorText.includes("BASELINE TIS"),
         copilotWorked: copilotText.includes("CCTV Command Center") || copilotText.includes("Citywide operational risk"),
         failedResponses,
         errors

@@ -14,10 +14,10 @@ type CctvCommandCenterProps = {
 };
 
 const RISK_STYLE: Record<RiskCategory, string> = {
-  Critical: "border-red-500/50 bg-red-500/10 text-red-200",
-  High: "border-orange-500/50 bg-orange-500/10 text-orange-200",
-  Medium: "border-amber-400/50 bg-amber-400/10 text-amber-100",
-  Low: "border-green-400/50 bg-green-400/10 text-green-100",
+  Critical: "border-red-200 bg-red-50 text-red-700",
+  High: "border-orange-200 bg-orange-50 text-orange-700",
+  Medium: "border-amber-200 bg-amber-50 text-amber-700",
+  Low: "border-emerald-200 bg-emerald-50 text-emerald-700",
 };
 
 const BOXES = [
@@ -47,12 +47,12 @@ function MiniMetric({
   icon: typeof Activity;
 }) {
   return (
-    <div className="rounded border border-ops-line bg-slate-950 p-3">
-      <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-ops-muted">
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
         {label}
-        <Icon size={15} className="text-ops-cyan" />
+        <Icon size={15} className="text-sky-600" />
       </div>
-      <div className="mt-2 text-2xl font-semibold text-ops-text">{value}</div>
+      <div className="mt-2 text-2xl font-semibold text-slate-950">{value}</div>
     </div>
   );
 }
@@ -130,23 +130,23 @@ function CameraListCard({
   return (
     <button
       onClick={onSelect}
-      className={`w-full rounded border p-3 text-left transition ${
-        active ? "border-ops-cyan bg-ops-cyan/10" : "border-ops-line bg-slate-950 hover:border-ops-cyan/70"
+      className={`w-full rounded-lg border p-4 text-left transition hover:-translate-y-0.5 ${
+        active ? "border-sky-300 bg-sky-50" : "border-slate-200 bg-white hover:border-sky-200"
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="font-semibold text-ops-text">{camera.id}</div>
-          <div className="mt-1 text-xs leading-5 text-ops-muted">{camera.name}</div>
+          <div className="font-semibold text-slate-950">{camera.id}</div>
+          <div className="mt-1 text-xs leading-5 text-slate-600">{camera.name}</div>
         </div>
-        <span className={camera.attention_level === "Immediate" ? "text-red-300" : camera.attention_level === "Watch" ? "text-ops-amber" : "text-ops-green"}>
+        <span className={camera.attention_level === "Immediate" ? "text-red-600" : camera.attention_level === "Watch" ? "text-amber-700" : "text-emerald-700"}>
           {camera.attention_level}
         </span>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs text-ops-muted">
-        <span className="rounded border border-ops-line py-2">D {camera.analytics.density_score}</span>
-        <span className="rounded border border-ops-line py-2">Q {camera.analytics.queue_index}</span>
-        <span className="rounded border border-ops-line py-2">{camera.status}</span>
+      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-slate-600">
+        <span className="rounded border border-slate-200 bg-white py-2">D {camera.analytics.density_score}</span>
+        <span className="rounded border border-slate-200 bg-white py-2">Q {camera.analytics.queue_index}</span>
+        <span className="rounded border border-slate-200 bg-white py-2">{camera.status}</span>
       </div>
     </button>
   );
@@ -163,7 +163,7 @@ export function CctvCommandCenter({
 }: CctvCommandCenterProps) {
   if (!cctv) {
     return (
-      <section className="rounded border border-ops-line bg-ops-panel p-5 text-sm text-ops-muted">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
         Loading CCTV command center...
       </section>
     );
@@ -174,20 +174,20 @@ export function CctvCommandCenter({
   const eventOptions = events.slice(0, 80);
 
   return (
-    <div className="grid min-w-0 gap-5">
-      <section className="rounded border border-ops-line bg-ops-panel/92 p-5 shadow-panel">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+    <div className="grid min-w-0 gap-7">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)]">
+        <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
           <div>
-            <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-ops-cyan">CCTV {"->"} AI {"->"} Action</div>
-            <h2 className="text-2xl font-semibold text-ops-text">CCTV Command Center</h2>
-            <p className="mt-2 max-w-4xl text-sm leading-6 text-ops-muted">{cctv.prototype_notice}</p>
+            <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">CCTV {"->"} AI {"->"} Action</div>
+            <h2 className="text-2xl font-semibold text-slate-950">CCTV Command Center</h2>
+            <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">{cctv.prototype_notice}</p>
           </div>
-          <label className="grid min-w-[260px] gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-ops-muted">
+          <label className="grid min-w-[280px] gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
             Open event footage
             <select
               value={selectedEventId}
               onChange={(event) => onSelectEvent(event.target.value)}
-              className="h-10 rounded border border-ops-line bg-slate-950 px-3 text-sm normal-case tracking-normal text-ops-text outline-none focus:border-ops-cyan"
+              className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold normal-case tracking-normal text-slate-900 outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
             >
               {eventOptions.map((event) => (
                 <option key={event.id} value={event.id}>
@@ -197,7 +197,7 @@ export function CctvCommandCenter({
             </select>
           </label>
         </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <MiniMetric label="Prototype Cameras" value={cctv.coverage_summary.total_cameras} icon={Camera} />
           <MiniMetric label="Live Feeds" value={cctv.coverage_summary.live_cameras} icon={Radio} />
           <MiniMetric label="Need Attention" value={cctv.coverage_summary.attention_needed} icon={AlertTriangle} />
@@ -206,35 +206,35 @@ export function CctvCommandCenter({
         </div>
       </section>
 
-      <div className="grid min-w-0 gap-5 xl:grid-cols-[1.35fr_0.65fr]">
-        <section className="rounded border border-ops-line bg-ops-panel/92 p-5 shadow-panel">
-          <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+      <div className="grid min-w-0 gap-7 xl:grid-cols-[1.28fr_0.72fr]">
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)]">
+          <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-ops-cyan">Selected live view</div>
-              <h3 className="text-lg font-semibold text-ops-text">{selectedCamera?.name}</h3>
-              <p className="mt-1 text-sm text-ops-muted">{selectedCamera?.corridor} - {selectedCamera?.police_station}</p>
+              <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">Selected live view</div>
+              <h3 className="text-lg font-semibold text-slate-950">{selectedCamera?.name}</h3>
+              <p className="mt-1 text-sm text-slate-600">{selectedCamera?.corridor} - {selectedCamera?.police_station}</p>
             </div>
             {selectedCamera ? <CctvRiskBadge risk={selectedCamera.risk_category} /> : null}
           </div>
           {selectedCamera ? <SimulatedFeed camera={selectedCamera} /> : null}
           {selectedCamera ? (
             <div className="mt-4 grid gap-3 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="rounded border border-ops-line bg-slate-950 p-4">
-                <div className="flex items-center gap-2 text-ops-cyan"><Video size={17} /> Visual Analytics</div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="flex items-center gap-2 font-semibold text-sky-700"><Video size={17} /> Visual Analytics</div>
                 <div className="mt-3 grid gap-2">
                   {selectedCamera.analytics.detections.map((detection) => (
-                    <div key={detection.label} className="flex items-center justify-between rounded border border-ops-line px-3 py-2 text-sm">
-                      <span className="text-ops-text">{detection.label}</span>
-                      <span className="text-ops-muted">{detection.count} objects - {(detection.confidence * 100).toFixed(0)}%</span>
+                    <div key={detection.label} className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">
+                      <span className="font-semibold text-slate-950">{detection.label}</span>
+                      <span className="text-slate-600">{detection.count} objects - {(detection.confidence * 100).toFixed(0)}%</span>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="rounded border border-ops-line bg-slate-950 p-4">
-                <div className="flex items-center gap-2 text-ops-amber"><AlertTriangle size={17} /> Operator Actions</div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="flex items-center gap-2 font-semibold text-amber-700"><AlertTriangle size={17} /> Operator Actions</div>
                 <div className="mt-3 grid gap-2">
                   {selectedCamera.operational_actions.map((action) => (
-                    <div key={action} className="rounded border border-ops-line px-3 py-2 text-sm leading-5 text-ops-muted">{action}</div>
+                    <div key={action} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm leading-5 text-slate-600">{action}</div>
                   ))}
                 </div>
               </div>
@@ -242,12 +242,12 @@ export function CctvCommandCenter({
           ) : null}
         </section>
 
-        <section className="rounded border border-ops-line bg-ops-panel/92 p-5 shadow-panel">
-          <div className="mb-4">
-            <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-ops-cyan">Event-linked feeds</div>
-            <h3 className="text-lg font-semibold text-ops-text">Nearby Camera Wall</h3>
+        <section className="rounded-xl border border-slate-200 bg-white p-6 pr-7 shadow-[0_14px_38px_rgba(15,23,42,0.06)]">
+          <div className="mb-5">
+            <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">Event-linked feeds</div>
+            <h3 className="text-lg font-semibold text-slate-950">Nearby Camera Wall</h3>
           </div>
-          <div className="grid gap-3">
+          <div className="grid gap-4">
             {cameras.slice(0, 7).map((camera) => (
               <CameraListCard
                 key={camera.id}
@@ -260,38 +260,38 @@ export function CctvCommandCenter({
         </section>
       </div>
 
-      <div className="grid min-w-0 gap-5 xl:grid-cols-[0.85fr_1.15fr]">
-        <section className="rounded border border-ops-line bg-ops-panel/92 p-5 shadow-panel">
-          <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-ops-cyan">Selected event context</div>
+      <div className="grid min-w-0 gap-7 xl:grid-cols-[0.85fr_1.15fr]">
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)]">
+          <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">Selected event context</div>
           {selectedEvent ? (
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold text-ops-text">{selectedEvent.id}</h3>
+                <h3 className="text-lg font-semibold text-slate-950">{selectedEvent.id}</h3>
                 <CctvRiskBadge risk={selectedEvent.risk_category} />
               </div>
-              <p className="mt-2 text-sm leading-6 text-ops-muted">{selectedEvent.address}</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{selectedEvent.address}</p>
               <div className="mt-4 grid gap-2 sm:grid-cols-3">
                 <MiniMetric label="TIS" value={selectedEvent.traffic_impact_score} icon={Activity} />
                 <MiniMetric label="Pressure" value={selectedEvent.impact_forecast.congestion_pressure_index} icon={AlertTriangle} />
                 <MiniMetric label="Officers" value={selectedEvent.recommendation.officers} icon={Eye} />
               </div>
-              <div className="mt-4 rounded border border-ops-line bg-slate-950 p-4 text-sm leading-6 text-ops-muted">
+              <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-600">
                 {selectedCamera?.analytics.visual_confirmation}. This visual layer is used as confirmation input for operations, not as a real measured congestion label in the prototype.
               </div>
             </div>
           ) : (
-            <p className="text-sm text-ops-muted">Select an event to see linked CCTV context.</p>
+            <p className="text-sm text-slate-600">Select an event to see linked CCTV context.</p>
           )}
         </section>
 
-        <section className="rounded border border-ops-line bg-ops-panel/92 p-5 shadow-panel">
-          <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-ops-cyan">Production path</div>
-          <h3 className="text-lg font-semibold text-ops-text">How This Becomes Real CCTV</h3>
-          <p className="mt-2 text-sm leading-6 text-ops-muted">{cctv.integration_note}</p>
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)]">
+          <div className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">Production path</div>
+          <h3 className="text-lg font-semibold text-slate-950">How This Becomes Real CCTV</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-600">{cctv.integration_note}</p>
           {selectedCamera ? (
-            <div className="mt-4 grid gap-2">
+            <div className="mt-4 grid gap-3">
               {selectedCamera.production_integration.map((item) => (
-                <div key={item} className="rounded border border-ops-line bg-slate-950 px-3 py-2 text-sm leading-5 text-ops-muted">{item}</div>
+                <div key={item} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm leading-5 text-slate-600">{item}</div>
               ))}
             </div>
           ) : null}
